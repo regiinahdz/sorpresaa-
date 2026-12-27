@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
+
+.spread-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background: #2b1820;
+}
+
+.spread-wrap {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.35);
+  background: #fff;
+}
+
+.page-panel {
+  position: relative;
+  aspect-ratio: 3 / 4.25;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.page-blush {
+  background: #f4c3d3;
+  color: #6b1328;
+  border-right: 2px solid rgba(107, 19, 40, 0.16);
+}
+
+.page-wine {
+  background: #8e142f;
+  color: #fff6f8;
+}
+
+.abs-item {
+  position: absolute;
+}
+
+.sticker-cut {
+  filter:
+    drop-shadow(0 0 2.5px #ffffff)
+    drop-shadow(0 0 2.5px #ffffff)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.24));
+}
+
+.sticker-cut img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+.placeholder-box {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px;
+}
+
+.love-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.love-ipa {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+/* Rayita / línea editable para el significado */
+.meaning-line-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid currentColor;
+  outline: none;
+  color: inherit;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  padding: 4px 2px 3px;
+}
+
+.meaning-line-input::placeholder {
+  color: rgba(107, 19, 40, 0.45);
+  font-style: italic;
+}
+
+.note-wine-text {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.25rem;
+  line-height: 1.28;
+  color: #fff4f7;
+}
+
+@media (max-width: 680px) {
+  .spread-wrap {
+    grid-template-columns: 1fr;
+    max-width: 410px;
+  }
+
+  .page-blush {
+    border-right: none;
+    border-bottom: 2px solid rgba(107, 19, 40, 0.16);
+  }
+}
