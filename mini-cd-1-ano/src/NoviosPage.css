@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Birthstone&family=Calistoga&display=swap');
+
+.novios-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  background: #2b1820;
+}
+
+.novios-page {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  background: #8e142f;
+  color: #fff6f8;
+  border-radius: 14px;
+  padding: 4.5% 5.5%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+}
+
+/* Fila superior: estampilla + título */
+.novios-top {
+  display: grid;
+  grid-template-columns: 16% 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.novios-stamp {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform: rotate(-4deg);
+}
+
+.novios-title {
+ font-family: "Calistoga", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(2.1rem, 7.2vw, 3.1rem);
+  line-height: 0.92;
+  text-align: center;
+  color: #fff7f8;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Cuerpo: texto a la izquierda + foto vertical con cintas a la derecha */
+.novios-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 10px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.novios-copy-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 12%;
+  padding-bottom: 24%;
+}
+
+.novios-doodle {
+  position: absolute;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #ffdce4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.novios-doodle--hearts {
+  top: 2%;
+  left: 2%;
+  transform: rotate(-10deg);
+}
+
+.novios-doodle--star {
+  bottom: 20%;
+  right: 4%;
+  font-size: 1.15rem;
+}
+
+.novios-copy {
+  font-family: "Regiletra", "Playfair Display", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.06;
+  letter-spacing: -0.45px;
+  word-spacing: -0.9px;
+  color: #fff5f7;
+  text-align: left;
+}
+
+.novios-flowers {
+  position: absolute;
+  left: 16%;
+  bottom: -1%;
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  transform: rotate(-6deg);
+  z-index: 4;
+}
+
+/* Columna derecha: Polaroid / marco blanco con cinta arriba y abajo */
+.novios-photo-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4% 2% 8%;
+}
+
+.novios-photo-card {
+  position: relative;
+  width: 100%;
+  height: 92%;
+  background: #f8f3f1;
+  padding: 5%;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+}
+
+.novios-photo-card::before,
+.novios-photo-card::after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 14px;
+  background: rgba(235, 217, 198, 0.85);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.novios-photo-card::before {
+  top: -6px;
+  right: -5%;
+  transform: rotate(35deg);
+}
+
+.novios-photo-card::after {
+  bottom: -5px;
+  left: -5%;
+  transform: rotate(35deg);
+}
+
+.novios-photo-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(107, 19, 40, 0.35);
+}
+
+.novios-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.novios-duo {
+  position: absolute;
+  right: -3%;
+  bottom: -2%;
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  transform: rotate(4deg);
+  z-index: 4;
+}
+
+/* Recortes con borde blanco solo cuando tienen imagen */
+.novios-slot.has-img {
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+}
+
+.novios-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.novios-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed rgba(255, 246, 248, 0.65);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: rgba(255, 246, 248, 0.9);
+  padding: 4px;
+}
