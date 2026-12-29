@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@500;600&display=swap");
+
+.cal-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  background: #2b1820;
+}
+
+.cal-page {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  background: #f4c3d3;
+  border-radius: 14px;
+  padding: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+}
+
+/* Washi tape arriba de la tarjeta */
+.cal-washi {
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 28%;
+  height: 18px;
+  background: rgba(255, 244, 247, 0.62);
+  border-left: 2px dashed rgba(135, 16, 41, 0.25);
+  border-right: 2px dashed rgba(135, 16, 41, 0.25);
+  box-shadow: 0 3px 8px rgba(45, 7, 17, 0.12);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cal-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #9d1734 0%, #871029 58%, #b31838 100%);
+  border-radius: 16px;
+  padding: 6% 5% 4.5%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 26px rgba(66, 6, 20, 0.28);
+}
+
+.cal-title {
+  font-family: "Alex Brush", "Playfair Display", cursive;
+  font-size: clamp(2.8rem, 13vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: #fff6f8;
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 232, 238, 0.65);
+  border-left: 1px solid rgba(255, 232, 238, 0.65);
+}
+
+.cal-head,
+.cal-cell {
+  border-right: 1px solid rgba(255, 232, 238, 0.65);
+  border-bottom: 1px solid rgba(255, 232, 238, 0.65);
+  aspect-ratio: 1 / 0.88;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px 5px;
+  background: transparent;
+}
+
+.cal-head {
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 0.65;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.85rem, 3.5vw, 1.05rem);
+  color: #fff6f8;
+  padding: 0;
+}
+
+.cal-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.8rem, 3.3vw, 0.98rem);
+  line-height: 1;
+  color: #fff6f8;
+  z-index: 1;
+}
+
+/* Celda marcada interactiva */
+.cal-cell.is-highlight {
+  cursor: pointer;
+  border: 0;
+  border-right: 1px solid rgba(255, 232, 238, 0.65);
+  border-bottom: 1px solid rgba(255, 232, 238, 0.65);
+  background: rgba(255, 246, 248, 0.16);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.cal-cell.is-highlight:hover,
+.cal-cell.is-highlight.is-open {
+  background: rgba(255, 246, 248, 0.28);
+}
+
+.cal-cell.is-highlight::after {
+  content: "♡";
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: clamp(0.9rem, 4vw, 1.2rem);
+  line-height: 1;
+  color: #fff6f8;
+  pointer-events: none;
+}
+
+/* Zona inferior fuera de la grilla para stamp y sticker */
+.cal-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-stamp {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transform: rotate(-7deg);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+.cal-note {
+  margin: 0;
+  text-align: center;
+  font-family: "Regiletra", "Playfair Display", serif;
+  font-size: 0.98rem;
+  line-height: 1.05;
+  color: #fff4f7;
+  flex: 1;
+}
+
+.cal-sticker {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  transform: rotate(6deg);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+}
+
+/* Popover de la nota al tocar el día marcado */
+.cal-popover {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(43, 24, 32, 0.94);
+  color: #fff4f7;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+}
+
+.cal-popover-text {
+  margin: 0;
+  font-family: "Regiletra", "Playfair Display", serif;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+
+.cal-popover-close {
+  border: 0;
+  background: rgba(255, 244, 247, 0.16);
+  color: #fff4f7;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
