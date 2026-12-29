@@ -1,3 +1,23 @@
+@font-face {
+  font-family: "Regiletra";
+  src: url("./assets/Regiletra-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RegiletraNums";
+  src: url("./assets/Reginums-Regular.otf") format("opentype"); /* <-- verifica que el nombre sea exacto */
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.regiletra-num {
+  font-family: "RegiletraNums", "Regiletra", sans-serif;
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;

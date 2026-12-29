@@ -3,9 +3,13 @@ import "./LetterPage.css";
 const BASE = import.meta.env.BASE_URL;
 
 function Slot({ src, label, style, isPhoto = false }) {
+  const hasImg = Boolean(src);
   return (
-    <div className={`letter-slot ${isPhoto ? "letter-photo" : ""}`} style={style}>
-      {src ? (
+    <div
+      className={`letter-slot ${isPhoto ? "letter-photo" : ""} ${hasImg ? "has-img" : ""}`}
+      style={style}
+    >
+      {hasImg ? (
         <img src={`${BASE}${src}`} alt={label} />
       ) : (
         <div className="letter-placeholder">{label}</div>
@@ -27,14 +31,14 @@ export default function LetterPage({
         <Slot
           src={topSticker}
           label="Sticker arriba"
-          style={{ left: "4%", top: "4%", width: "20%", height: "18%", transform: "rotate(-6deg)", zIndex: 3 }}
+          style={{ left: "3.5%", top: "3.5%", width: "17%", height: "15%", transform: "rotate(-6deg)", zIndex: 3 }}
         />
 
         <Slot
           src={mainPhoto}
           label="Foto principal"
           isPhoto
-          style={{ left: "21%", top: "6%", width: "58%", height: "44%", transform: "rotate(1deg)", zIndex: 2 }}
+          style={{ left: "23%", top: "6%", width: "56%", height: "39%", transform: "rotate(1deg)", zIndex: 2 }}
         />
 
         <div className="letter-copy-wrap">
@@ -44,13 +48,13 @@ export default function LetterPage({
         <Slot
           src={extraStamp}
           label="Estampita extra"
-          style={{ left: "5%", bottom: "4%", width: "20%", height: "18%", transform: "rotate(-4deg)", zIndex: 3 }}
+          style={{ left: "4.5%", bottom: "4%", width: "18%", height: "15%", transform: "rotate(-4deg)", zIndex: 3 }}
         />
 
         <Slot
           src={snoopySticker}
           label="Snoopy carta"
-          style={{ right: "3%", bottom: "3%", width: "36%", height: "25%", transform: "rotate(2deg)", zIndex: 3 }}
+          style={{ right: "3.5%", bottom: "3.5%", width: "33%", height: "21%", transform: "rotate(2deg)", zIndex: 3 }}
         />
       </section>
     </div>

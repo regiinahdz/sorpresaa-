@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Birthstone&family=Calistoga&display=swap');
+
+.story-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  background: #2b1820;
+}
+
+.story-page {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  background: #f4c3d3;
+  color: #5b1826;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.38);
+}
+
+/* Arriba izquierda */
+.story-block-top {
+  position: absolute;
+  top: 9%;
+  left: 7.5%;
+  width: 51%;
+  z-index: 3;
+}
+
+.story-title-top {
+  font-family: "Birthstone", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size:70px; /* Un poquito más grande */
+  line-height: 0.82;
+  letter-spacing: 1.5px; /* Menos apretada para que respire mejor */
+  color: #6b1328;
+  text-align: left;
+  margin: 0 0 2px;
+  text-shadow: 0 0 1px #6b1328;
+}
+
+.story-copy-top {
+  font-family: "Regiletra", "Dancing Script", cursive;
+  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+  line-height: 1;
+  letter-spacing: -0.8px;
+  word-spacing: -1.8px;
+  color: #2b1a1c;
+  text-align: left;
+  margin: 0;
+}
+
+/* Polaroids: tamaños compactos y fijos para que no se estiren */
+.polaroid {
+  position: absolute;
+  background: #fbf7f5;
+  padding: 5px 5px 15px;
+  border-radius: 2px;
+  box-shadow: 0 8px 16px rgba(45, 7, 17, 0.2);
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 42%;
+  height: 9px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(232, 213, 196, 0.85);
+  pointer-events: none;
+}
+
+.polaroid-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #edd7de;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed rgba(107, 19, 40, 0.45);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 4px;
+}
+
+/* Foto 1: arriba derecha */
+.polaroid-1 {
+  top: 8%;
+  left: 61%;
+  width: 22%;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+
+/* Foto 2: encimada abajo de Foto 1, arriba de Historia */
+.polaroid-2 {
+  top: 33%;
+  right: 6%;
+  width: 22%;
+  transform: rotate(6deg);
+  z-index: 4;
+}
+
+/* Foto 3: abajo izquierda */
+.polaroid-3 {
+  bottom: 9%;
+  left: 8%;
+  width: 27%;
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+
+/* Sticker: pegado a la esquina inferior derecha de Foto 3 */
+.story-sticker {
+  position: absolute;
+  left: 34%;
+  bottom: 4%;
+  width: 12%;
+  aspect-ratio: 1 / 1;
+  transform: rotate(4deg);
+  z-index: 5;
+}
+
+.story-sticker.has-img {
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 5px 10px rgba(0, 0, 0, 0.22));
+}
+
+.story-sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.story-sticker-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed rgba(107, 19, 40, 0.5);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+
+/* Abajo derecha */
+.story-block-bottom {
+  position: absolute;
+  top: 59%;
+  right: 7%;
+  width: 49%;
+  z-index: 3;
+}
+
+.story-title-mid {
+  font-family: "Playfair Display", Georgia, serif; /* Más fina y editorial que Calistoga */
+  font-weight: 500;
+  font-style: normal;
+  font-size: 40px;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  color: #6b1328;
+  text-align: left;
+  margin: 0 0 4px;
+}
+
+.story-copy-bottom {
+  font-family: "Regiletra", "Dancing Script", cursive;
+  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+  line-height: 1;
+  letter-spacing: -0.8px;
+  word-spacing: -1.8px;
+  color: #2b1a1c;
+  text-align: right;
+  margin: 0;
+}

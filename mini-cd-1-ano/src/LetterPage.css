@@ -1,17 +1,9 @@
-@font-face {
-  font-family: "Regiletra";
-  src: url("./assets/Regiletra-Regular.otf") format("opentype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 .letter-copy {
   font-family: "Regiletra", "Dancing Script", cursive;
   font-size: 1.25rem;
-  line-height: 1.1;       /* Junta los renglones (antes estaba en 1.42) */
-  letter-spacing: -0.5px; /* Junta las letras entre sí */
-  word-spacing: -2px;     /* Junta las palabras entre sí */
+  line-height: 1;       /* Junta los renglones (antes estaba en 1.42) */
+  letter-spacing: -0.8px; /* Junta las letras entre sí */
+  word-spacing: -1.8px;     /* Junta las palabras entre sí */
   color: #fff4f7;
 }
 
