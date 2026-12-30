@@ -17,6 +17,7 @@ export default function CollagePage({
   bandaid = "",
   arrow = "",
   cornerSticker = "",
+  note = "Te amo mucho noviecin superpromax, mua.",
 }) {
   const slots = Array.from({ length: 9 }, (_, i) => photos[i] || "");
 
@@ -47,6 +48,8 @@ export default function CollagePage({
           alt="Sticker esquina"
           className="collage-corner-sticker"
         />
+
+        {note && <p className="collage-note">{note}</p>}
       </section>
     </div>
   );

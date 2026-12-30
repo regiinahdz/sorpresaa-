@@ -1,0 +1,258 @@
+.tracks-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  background: #2b1820;
+  box-sizing: border-box;
+}
+
+.tracks-page {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 1 / 1;
+  background: #8e142f;
+  color: #fff6f8;
+  border-radius: 14px;
+  padding: 4.5% 5.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.45);
+  box-sizing: border-box;
+}
+
+.tracks-page *,
+.tracks-page *::before,
+.tracks-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.tracks-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding-top: 0;
+  padding-right: 6%;
+  transform: translateY(-1cqw);
+}
+
+.tracks-title {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tracks-title-top {
+  font-family: "Imperial Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 13.5cqw;
+  line-height: 0.72;
+  color: #fff8fa;
+  text-shadow: 0 4px 12px rgba(34, 4, 11, 0.35);
+}
+
+.tracks-title-sub {
+  font-family: "Calistoga", serif;
+  font-weight: 400;
+  font-size: 5.8cqw;
+  line-height: 1.02;
+  color: #fff4f7;
+  margin-top: 0.4cqw;
+}
+
+/* Destellos, corazón y estrellas azules */
+.tracks-spark,
+.tracks-heart,
+.tracks-star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tracks-spark--tl1 { top: 13.5%; left: 14%; font-size: 3.1cqw; color: #ffdbe5; }
+.tracks-spark--tl2 { top: 17.5%; left: 15.8%; font-size: 4.4cqw; color: #ffdbe5; }
+.tracks-spark--tl3 { top: 21.8%; left: 20.5%; font-size: 2.1cqw; color: #ffdbe5; }
+
+.tracks-spark--tr1 { top: 6.5%; right: 20%; font-size: 2.8cqw; color: #ffdbe5; }
+.tracks-spark--tr2 { top: 13%; right: 15%; font-size: 2.2cqw; color: #ffdbe5; }
+.tracks-heart--tr  { top: 8%; right: 16%; font-size: 3.5cqw; color: #ffc3d4; transform: rotate(10deg); }
+
+.tracks-star--l  { top: 25.5%; left: 5.5%; font-size: 5.4cqw; color: #2b6f9f; transform: rotate(-12deg); }
+.tracks-star--r1 { top: 55.5%; right: 4.5%; font-size: 6.8cqw; color: #2b6f9f; transform: rotate(14deg); }
+.tracks-star--r2 { bottom: 6%; right: 9%; font-size: 4.4cqw; color: #2b6f9f; transform: rotate(-10deg); }
+
+/* Stickers */
+.tracks-cats {
+  position: absolute;
+  top: 16%;
+  right: 4.5%;
+  width: 18.5%;
+  aspect-ratio: 1 / 1.1;
+  transform: rotate(4deg);
+  z-index: 4;
+}
+
+.tracks-sun {
+  position: absolute;
+  left: 4%;
+  bottom: 4%;
+  width: 16.5%;
+  aspect-ratio: 1 / 1;
+  transform: rotate(-8deg);
+  z-index: 4;
+}
+
+.tracks-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.has-img {
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Filas de canciones */
+.tracks-list {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 5.2cqw;
+  margin: auto 0;
+  padding: 2cqw 2cqw 1cqw;
+}
+
+.tracks-row {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 3.2cqw;
+}
+
+/* Fila 1: vinilo izq, texto der | Fila 2: texto izq, vinilo der */
+.tracks-row--right {
+  grid-template-columns: 1fr 1.18fr;
+}
+
+.tracks-row--right .tracks-vinyl-wrap {
+  order: 2;
+}
+
+.tracks-row--right .tracks-info {
+  order: 1;
+}
+
+/* Portada + disco asomado siempre por la derecha */
+.tracks-vinyl-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding-right: 26%;
+}
+
+.tracks-cover {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
+}
+
+.tracks-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tracks-disc {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  width: 72%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #222225 0 3.2%,
+    #f6f2ef 3.5% 27%,
+    #141417 27.5% 100%
+  );
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.tracks-disc-grooves {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.06) 0 1px,
+    transparent 1px 4px
+  );
+  pointer-events: none;
+}
+
+/* Texto de la canción (sin barras ni botones) */
+.tracks-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1cqw;
+}
+
+.tracks-song-title {
+  margin: 0;
+  font-family: "Imperial Script", serif;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.08;
+  color: #fff6f8;
+  text-shadow: 0 3px 10px rgba(34, 4, 11, 0.25);
+}
+
+.tracks-dash {
+  opacity: 0.9;
+}
+
+.tracks-title-heart {
+  display: inline-block;
+  font-size: 0.92em;
+  transform: rotate(8deg);
+}
+
+.tracks-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(255, 246, 248, 0.55);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  color: #fff6f8;
+}

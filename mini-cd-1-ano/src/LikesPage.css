@@ -1,0 +1,170 @@
+.likes-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  /* fondo cuadriculado */
+  background-color: #f7f6f5;
+  background-image:
+    linear-gradient(#dddada 1px, transparent 1px),
+    linear-gradient(90deg, #dddada 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Todo se mide en cqw (% del ancho de la tarjeta) para escalar igual */
+.likes-page {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 918 / 917;
+  overflow: hidden;
+  background: #781731;
+  color: #f8e4e9;
+  box-shadow: 0 14px 34px rgba(45, 7, 17, 0.3);
+}
+
+.likes-title { margin: 0; color: #fbe9ee; font-weight: 400; }
+
+.likes-title-top,
+.likes-title-sub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow: 0 0.5cqw 1.5cqw rgba(0, 0, 0, 0.25);
+}
+
+.likes-title-top {
+  left: 40%;
+  top: 13%;
+  font-family: "Imperial Script", cursive;
+  font-size: 15.5cqw;
+}
+
+.likes-title-sub {
+  left: 47%;
+  top: 22%;
+  font-family: "Calistoga", serif;
+  font-size: 7.6cqw;
+}
+
+.likes-snoopy {
+  position: absolute;
+  left: 69.5%;
+  top: 4.5%;
+  width: 15.5%;
+  height: 14.5%;
+}
+
+.likes-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.likes-stroke {
+  fill: none;
+  stroke: #e7a3b8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.likes-dot { fill: #e7a3b8; }
+
+/* Polaroid inclinada con esquineros */
+.likes-polaroid {
+  position: absolute;
+  left: 33.8%;
+  top: 35.4%;
+  width: 32.7%;
+  padding: 1.75cqw 1.75cqw 7.8cqw;
+  box-sizing: border-box;
+  background: #f4f1ef;
+  box-shadow: 0 1.2cqw 2.6cqw rgba(0, 0, 0, 0.35);
+  transform: rotate(-5deg);
+}
+
+.likes-polaroid-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: rgba(107, 19, 40, 0.28);
+}
+
+.likes-polaroid-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.likes-corner {
+  position: absolute;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  background: #c9a192;
+}
+
+.likes-corner--tl { top: -0.6cqw; left: -0.6cqw; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.likes-corner--tr { top: -0.6cqw; right: -0.6cqw; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.likes-corner--bl { bottom: -0.6cqw; left: -0.6cqw; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.likes-corner--br { bottom: -0.6cqw; right: -0.6cqw; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+/* Textos: left/top marcan el CENTRO de cada bloque */
+.likes-reason {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  white-space: pre-line; /* respeta \n y además parte la línea si no cabe */
+  text-wrap: balance;
+  text-align: center;
+  font-family: "Regiletra", "Playfair Display", Georgia, serif;
+  font-size: 3.1cqw;
+  line-height: 1.15;
+}
+
+.likes-reason .regiletra-num { font-size: 0.96em; line-height: 1; }
+
+.likes-reason--lt { left: 15.6%; top: 38%; width: 27%; }
+.likes-reason--lb { left: 14.8%; top: 62%; width: 23%; }
+.likes-reason--bl { left: 19%; top: 84%; width: 25%; }
+.likes-reason--bc { left: 50.8%; top: 89.5%; width: 32%; }
+.likes-reason--br { left: 82.3%; top: 84%; width: 25%; }
+.likes-reason--rm { left: 85.5%; top: 62%; width: 22%; }
+.likes-reason--rt { left: 86%; top: 40%; width: 24%; }
+
+.likes-slot.has-img {
+  filter:
+    drop-shadow(0 0 2px #fff)
+    drop-shadow(0 0 2px #fff)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+}
+
+.likes-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.likes-placeholder {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(255, 246, 248, 0.6);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.2cqw;
+  font-weight: 700;
+  color: rgba(255, 246, 248, 0.9);
+}

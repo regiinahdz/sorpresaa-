@@ -1,0 +1,256 @@
+.song-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  background-color: #f7f6f5;
+  background-image:
+    linear-gradient(#dddada 1px, transparent 1px),
+    linear-gradient(90deg, #dddada 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Todo en cqw para que escale sin desacomodarse */
+.song-page {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 993 / 960;
+  overflow: hidden;
+  background: #fbc9d4;
+  box-shadow: 0 14px 34px rgba(45, 7, 17, 0.3);
+}
+
+.song-page *,
+.song-page *::before { box-sizing: border-box; }
+
+.song-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a81f45;
+  pointer-events: none;
+}
+
+.song-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.song-title { margin: 0; color: #8d0f31; font-weight: 400; }
+
+.song-title-top,
+.song-title-sub {
+  position: absolute;
+  font-family: "Imperial Script", cursive;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(0deg);
+  -webkit-text-stroke: 0.25cqw currentColor; /* se ve más gruesa */
+}
+
+.song-title-top { left: 42%; top: 15%; font-size: 19cqw; }
+.song-title-sub { left: 58%; top: 24.5%; font-size: 17cqw; }
+
+.song-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-sticker { position: absolute; z-index: 2; }
+
+/* borde blanco tipo sticker (usa PNG sin fondo) */
+img.song-sticker {
+  object-fit: contain;
+  filter:
+    drop-shadow(0.5cqw 0 0 #fff)
+    drop-shadow(-0.5cqw 0 0 #fff)
+    drop-shadow(0 0.5cqw 0 #fff)
+    drop-shadow(0 -0.5cqw 0 #fff)
+    drop-shadow(0 0.8cqw 1.2cqw rgba(45, 7, 17, 0.25));
+}
+
+.song-page .song-sticker--tl { left: 11%; top: 31%; width: 25%; height: 25%; }
+.song-page .song-sticker--bl { left: 6.5%; top: 54.5%; width: 29%; height: 32%; }
+
+/* iPod */
+.song-ipod {
+  position: absolute;
+  left: 35.8%;
+  top: 39.6%;
+  width: 31.6%;
+  aspect-ratio: 313 / 520;
+  padding: 2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 3.4cqw;
+  background: linear-gradient(160deg, #eeeced, #cfc8cb);
+  box-shadow: 0 2cqw 3.5cqw rgba(45, 7, 17, 0.35), inset 0 0 0.6cqw #fff;
+  transform: rotate(-7deg);
+  z-index: 5;
+}
+
+.song-screen {
+  width: 100%;
+  height: 46%;
+  padding: 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 0.45cqw solid #25252b;
+  border-radius: 1.2cqw;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(124, 92, 168, 0.35), transparent 65%),
+    linear-gradient(180deg, #271d33 0%, #16111c 70%, #121214 100%);
+  color: #f6f4f9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.song-now { display: flex; align-items: center; gap: 1.2cqw; }
+
+.song-cover {
+  flex: 0 0 52%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.7cqw;
+  background: #1c1624;
+  box-shadow: 0 0.8cqw 1.8cqw rgba(0, 0, 0, 0.45);
+}
+
+.song-info { min-width: 0; }
+
+.song-track {
+  margin: 0 0 0.6cqw;
+  font-family: "Calistoga", serif;
+  font-size: 2.1cqw;
+  line-height: 1.1;
+}
+
+.song-artist {
+  margin: 0;
+  font-family: "Regiletra", sans-serif;
+  font-size: 2.1cqw;
+  line-height: 1.1;
+}
+
+.song-bar { height: 0.6cqw; background: rgba(255, 255, 255, 0.35); }
+.song-bar-fill { display: block; height: 100%; background: #fff; }
+
+.song-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5cqw;
+}
+
+/* Rueda */
+.song-wheel {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  margin-bottom: 3cqw;
+  border-radius: 50%;
+  background: #f8f7f8;
+}
+
+.song-menu,
+.song-wheel-btn {
+  position: absolute;
+  color: #8d858a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.7cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.song-wheel-btn {
+  border: 0;
+  background: none;
+  padding: 1cqw;
+  cursor: pointer;
+}
+
+.song-menu { left: 50%; top: 9%; transform: translateX(-50%); }
+.song-prev { left: 3%; top: 50%; transform: translateY(-50%); }
+.song-next { right: 3%; top: 50%; transform: translateY(-50%); }
+.song-play { left: 50%; bottom: 2%; transform: translateX(-50%); white-space: nowrap; }
+
+.song-center-btn {
+  position: absolute;
+  inset: 31%;
+  border: 0;
+  border-radius: 50%;
+  background: #d5cfd2;
+  cursor: pointer;
+}
+
+.song-page.is-playing .song-center-btn { background: #f4a9bf; }
+
+/* Polaroid y póster */
+.song-polaroid,
+.song-poster {
+  position: absolute;
+  margin: 0;
+  background: #fbf9f8;
+  box-shadow: 0 1.2cqw 2.4cqw rgba(45, 7, 17, 0.25);
+}
+
+.song-polaroid {
+  left: 65%;
+  top: 31%;
+  width: 22.5%;
+  padding: 1.5cqw 1.5cqw 4.5cqw;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+.song-frame { aspect-ratio: 1; overflow: hidden; }
+
+.song-tape {
+  position: absolute;
+  top: -0.6cqw;
+  right: -3.5cqw;
+  width: 11cqw;
+  height: 3.6cqw;
+  background: rgba(226, 124, 150, 0.6);
+  transform: rotate(38deg);
+}
+
+.song-poster {
+  left: 70%;
+  top: 53.5%;
+  width: 21%;
+  height: 33%;
+  padding: 0.9cqw;
+  transform: rotate(6deg);
+  z-index: 4;
+}
+
+.song-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(107, 19, 40, 0.45);
+  background: rgba(255, 255, 255, 0.4);
+  font-family: "Regiletra", sans-serif;
+  font-size: 2.6cqw;
+  color: #6b1328;
+}
+
+/* el posicionamiento de los stickers gana sobre el placeholder */
+.song-placeholder.song-sticker { position: absolute; }
