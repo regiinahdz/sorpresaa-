@@ -22,12 +22,12 @@
   max-width: 700px;
   aspect-ratio: 918 / 917;
   overflow: hidden;
-  background: #781731;
-  color: #f8e4e9;
-  box-shadow: 0 14px 34px rgba(45, 7, 17, 0.3);
+  background: var(--purple-main);
+  color: var(--cream);
+  box-shadow: 0 14px 34px rgba(var(--purple-dark-rgb), 0.3);
 }
 
-.likes-title { margin: 0; color: #fbe9ee; font-weight: 400; }
+.likes-title { margin: 0; color: var(--cream); font-weight: 400; }
 
 .likes-title-top,
 .likes-title-sub {
@@ -35,7 +35,7 @@
   transform: translate(-50%, -50%);
   white-space: nowrap;
   line-height: 1;
-  text-shadow: 0 0.5cqw 1.5cqw rgba(0, 0, 0, 0.25);
+  text-shadow: 0 0.5cqw 1.5cqw rgba(var(--purple-dark-rgb), 0.25);
 }
 
 .likes-title-top {
@@ -70,13 +70,13 @@
 
 .likes-stroke {
   fill: none;
-  stroke: #e7a3b8;
+  stroke: var(--lilac-accent);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.likes-dot { fill: #e7a3b8; }
+.likes-dot { fill: var(--lilac-accent); }
 
 /* Polaroid inclinada con esquineros */
 .likes-polaroid {
@@ -86,8 +86,8 @@
   width: 32.7%;
   padding: 1.75cqw 1.75cqw 7.8cqw;
   box-sizing: border-box;
-  background: #f4f1ef;
-  box-shadow: 0 1.2cqw 2.6cqw rgba(0, 0, 0, 0.35);
+  background: var(--cream);
+  box-shadow: 0 1.2cqw 2.6cqw rgba(var(--purple-dark-rgb), 0.35);
   transform: rotate(-5deg);
 }
 
@@ -95,7 +95,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: rgba(107, 19, 40, 0.28);
+  background: rgba(var(--purple-dark-rgb), 0.28);
 }
 
 .likes-polaroid-frame img {
@@ -109,7 +109,7 @@
   position: absolute;
   width: 5.4cqw;
   height: 5.4cqw;
-  background: #c9a192;
+  background: var(--pink-accent);
 }
 
 .likes-corner--tl { top: -0.6cqw; left: -0.6cqw; clip-path: polygon(0 0, 100% 0, 0 100%); }
@@ -144,7 +144,7 @@
   filter:
     drop-shadow(0 0 2px #fff)
     drop-shadow(0 0 2px #fff)
-    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+    drop-shadow(0 6px 12px rgba(var(--purple-dark-rgb), 0.28));
 }
 
 .likes-slot img {
@@ -160,20 +160,20 @@
   box-sizing: border-box;
   display: grid;
   place-items: center;
-  border: 1.5px dashed rgba(255, 246, 248, 0.6);
+  border: 1.5px dashed rgba(var(--lilac-accent-rgb), 0.6);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.12);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 2.2cqw;
   font-weight: 700;
-  color: rgba(255, 246, 248, 0.9);
+  color: rgba(var(--cream-rgb), 0.9);
 }
 
 /* ===== El plus ===== */
 .likes-page {
   background:
     radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
-    #781731;
+    var(--purple-main);
 }
 .likes-polaroid { z-index: 2; transition: scale 0.25s, rotate 0.25s; }
 .likes-polaroid:hover,
@@ -245,6 +245,6 @@
   .likes-reason::before {
     content: "♡";
     display: block;
-    color: #e7a3b8;
+    color: var(--lilac-accent);
   }
 }

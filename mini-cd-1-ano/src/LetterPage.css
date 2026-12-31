@@ -6,7 +6,7 @@
   justify-content: center;
   padding: 20px 14px;
   box-sizing: border-box;
-  background: #2b1820;
+  background: var(--purple-dark);
 }
 
 .letter-page {
@@ -17,9 +17,9 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 14px;
-  background: #760f2e;
-  color: #fff4f7;
-  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+  background: var(--purple-main);
+  color: var(--cream);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.42);
 }
 
 .letter-doodles {
@@ -28,7 +28,7 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #e9a9ba;
+  stroke: var(--lilac-accent);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -52,8 +52,8 @@
   height: 44.5%;
   box-sizing: border-box;
   padding: 1.3cqw;
-  background: #f5eedd;
-  box-shadow: 0 1cqw 2.4cqw rgba(0, 0, 0, 0.3);
+  background: var(--cream);
+  box-shadow: 0 1cqw 2.4cqw rgba(var(--purple-dark-rgb), 0.3);
 }
 
 .letter-photo .letter-photo-img {
@@ -68,7 +68,7 @@
   position: absolute;
   width: 9cqw;
   height: 3.2cqw;
-  background: rgba(233, 218, 190, 0.82);
+  background: rgba(var(--pink-accent-rgb), 0.82);
 }
 
 .letter-tape--tr { top: -0.2cqw; right: -3cqw; transform: rotate(40deg); }
@@ -107,9 +107,9 @@
   display: grid;
   place-items: center;
   text-align: center;
-  border: 1.5px dashed rgba(255, 246, 248, 0.55);
+  border: 1.5px dashed rgba(var(--lilac-accent-rgb), 0.55);
   border-radius: 8px;
-  background: #8b2a46;
+  background: var(--purple-main);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 2.2cqw;
   font-weight: 600;
@@ -119,7 +119,7 @@
 .letter-page {
   background:
     radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
-    #760f2e;
+    var(--purple-main);
 }
 
 /* costura alrededor */
@@ -127,7 +127,7 @@
   content: "";
   position: absolute;
   inset: 2.4cqw;
-  border: 0.3cqw dashed rgba(233, 169, 186, 0.55);
+  border: 0.3cqw dashed rgba(var(--lilac-accent-rgb), 0.55);
   border-radius: 2cqw;
   pointer-events: none;
 }

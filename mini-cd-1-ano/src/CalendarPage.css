@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px 14px;
-  background: #2b1820;
+  background: var(--purple-dark);
 }
 
 .cal-page {
@@ -15,14 +15,14 @@
   width: 100%;
   max-width: 440px;
   aspect-ratio: 1 / 1;
-  background: #f4c3d3;
+  background: var(--lilac-light);
   border-radius: 14px;
   padding: 8%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.42);
 }
 
 /* Washi tape arriba de la tarjeta */
@@ -33,10 +33,10 @@
   transform: translateX(-50%) rotate(-2deg);
   width: 28%;
   height: 18px;
-  background: rgba(255, 244, 247, 0.62);
-  border-left: 2px dashed rgba(135, 16, 41, 0.25);
-  border-right: 2px dashed rgba(135, 16, 41, 0.25);
-  box-shadow: 0 3px 8px rgba(45, 7, 17, 0.12);
+  background: rgba(var(--cream-rgb), 0.62);
+  border-left: 2px dashed rgba(var(--purple-main-rgb), 0.25);
+  border-right: 2px dashed rgba(var(--purple-main-rgb), 0.25);
+  box-shadow: 0 3px 8px rgba(var(--purple-dark-rgb), 0.12);
   z-index: 4;
   pointer-events: none;
 }
@@ -45,12 +45,12 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, #9d1734 0%, #871029 58%, #b31838 100%);
+  background: linear-gradient(180deg, var(--purple-main) 0%, var(--purple-dark) 58%, var(--purple-main) 100%);
   border-radius: 16px;
   padding: 6% 5% 4.5%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 12px 26px rgba(66, 6, 20, 0.28);
+  box-shadow: 0 12px 26px rgba(var(--purple-dark-rgb), 0.28);
 }
 
 .cal-title {
@@ -58,7 +58,7 @@
   font-size: clamp(2.8rem, 13vw, 3.8rem);
   font-weight: 400;
   line-height: 0.9;
-  color: #fff6f8;
+  color: var(--cream);
   text-align: center;
   margin: 0 0 14px;
 }
@@ -66,14 +66,14 @@
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 232, 238, 0.65);
-  border-left: 1px solid rgba(255, 232, 238, 0.65);
+  border-top: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
+  border-left: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
 }
 
 .cal-head,
 .cal-cell {
-  border-right: 1px solid rgba(255, 232, 238, 0.65);
-  border-bottom: 1px solid rgba(255, 232, 238, 0.65);
+  border-right: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
+  border-bottom: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
   aspect-ratio: 1 / 0.88;
   position: relative;
   display: flex;
@@ -89,7 +89,7 @@
   aspect-ratio: 1 / 0.65;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(0.85rem, 3.5vw, 1.05rem);
-  color: #fff6f8;
+  color: var(--cream);
   padding: 0;
 }
 
@@ -97,7 +97,7 @@
   font-family: "RegiletraNums", "Playfair Display", Georgia, serif;
   font-size: 24px;
   line-height: 1;
-  color: #fff6f8;
+  color: var(--cream);
   z-index: 1;
 }
 
@@ -105,15 +105,15 @@
 .cal-cell.is-highlight {
   cursor: pointer;
   border: 0;
-  border-right: 1px solid rgba(255, 232, 238, 0.65);
-  border-bottom: 1px solid rgba(255, 232, 238, 0.65);
-  background: rgba(255, 246, 248, 0.16);
+  border-right: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
+  border-bottom: 1px solid rgba(var(--lilac-accent-rgb), 0.65);
+  background: rgba(var(--lilac-accent-rgb), 0.16);
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .cal-cell.is-highlight:hover,
 .cal-cell.is-highlight.is-open {
-  background: rgba(255, 246, 248, 0.28);
+  background: rgba(var(--lilac-accent-rgb), 0.28);
 }
 
 .cal-cell.is-highlight::after {
@@ -123,7 +123,7 @@
   bottom: 1px;
   font-size: clamp(0.9rem, 4vw, 1.2rem);
   line-height: 1;
-  color: #fff6f8;
+  color: var(--cream);
   pointer-events: none;
 }
 
@@ -144,7 +144,7 @@
   object-fit: contain;
   transform: rotate(-7deg);
   flex-shrink: 0;
-  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 3px 6px rgba(var(--purple-dark-rgb), 0.25));
 }
 
 .cal-note {
@@ -153,7 +153,7 @@
   font-family: "Regiletra", "Playfair Display", serif;
   font-size: 0.98rem;
   line-height: 1.05;
-  color: #fff4f7;
+  color: var(--cream);
   flex: 1;
 }
 
@@ -163,7 +163,7 @@
   object-fit: contain;
   transform: rotate(6deg);
   flex-shrink: 0;
-  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 4px 8px rgba(var(--purple-dark-rgb), 0.28));
 }
 
 /* Popover de la nota al tocar el día marcado */
@@ -178,9 +178,9 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(43, 24, 32, 0.94);
-  color: #fff4f7;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  background: rgba(var(--purple-dark-rgb), 0.94);
+  color: var(--cream);
+  box-shadow: 0 12px 24px rgba(var(--purple-dark-rgb), 0.35);
   z-index: 6;
 }
 
@@ -193,8 +193,8 @@
 
 .cal-popover-close {
   border: 0;
-  background: rgba(255, 244, 247, 0.16);
-  color: #fff4f7;
+  background: rgba(var(--cream-rgb), 0.16);
+  color: var(--cream);
   width: 24px;
   height: 24px;
   border-radius: 999px;
@@ -211,14 +211,14 @@
   box-sizing: border-box;
   background:
     radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
-    #f4c3d3;
+    var(--lilac-light);
 }
 
 /* corazones y destellos en el borde rosa */
 .cal-page::before,
 .cal-page::after {
   position: absolute;
-  color: #a81f45;
+  color: var(--purple-dark);
   line-height: 1;
   pointer-events: none;
 }
@@ -241,13 +241,13 @@
 
 .cal-card {
   box-sizing: border-box;
-  outline: 0.35cqw dashed rgba(255, 232, 238, 0.55);
+  outline: 0.35cqw dashed rgba(var(--lilac-accent-rgb), 0.55);
   outline-offset: -2cqw;
 }
 
 .cal-washi {
   height: 4cqw;
-  background: repeating-linear-gradient(45deg, #fbe0e8 0 2cqw, #e99ab0 2cqw 3cqw);
+  background: repeating-linear-gradient(45deg, var(--lilac-light) 0 2cqw, var(--pink-accent) 2cqw 3cqw);
   opacity: 0.85;
 }
 
@@ -259,10 +259,10 @@
 /* el día especial late */
 .cal-cell.is-highlight {
   font: inherit;
-  background: rgba(255, 190, 208, 0.34);
+  background: rgba(var(--pink-accent-rgb), 0.34);
 }
 
-.cal-cell.is-highlight::after { font-size: 5.5cqw; content: "♥"; color: #ffc3d4; }
+.cal-cell.is-highlight::after { font-size: 5.5cqw; content: "♥"; color: var(--pink-accent); }
 
 .cal-footer { min-height: 0; padding-top: 2cqw; }
 .cal-stamp,

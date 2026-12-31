@@ -6,7 +6,7 @@
   justify-content: center;
   padding: 20px 14px;
   box-sizing: border-box;
-  background: #2b1820;
+  background: var(--purple-dark);
 }
 
 .collage-page {
@@ -17,12 +17,12 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 14px;
-  color: #6b1328;
+  color: var(--purple-dark);
   /* lunares suaves */
   background:
     radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 28px 28px,
-    #f4c3d3;
-  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.38);
+    var(--lilac-light);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.38);
 }
 
 /* Título tipo sticker */
@@ -39,9 +39,9 @@
   font-size: 24px;
   font-weight: 400;
   line-height: 0.95;
-  background: #6b1328;
+  background: var(--purple-dark);
   border-radius: 5cqw;
-  box-shadow: 0 1cqw 2cqw rgba(45, 7, 17, 0.2);
+  box-shadow: 0 1cqw 2cqw rgba(var(--purple-dark-rgb), 0.2);
   transform: translateX(-50%) rotate(-5deg);
   z-index: 4;
 }
@@ -57,7 +57,7 @@
 
 .collage-line {
   fill: none;
-  stroke: #a81f45;
+  stroke: var(--lilac-accent);
   stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
@@ -83,9 +83,9 @@
   min-height: 0;
   padding: 0.9cqw;
   box-sizing: border-box;
-  background: #fffdfb;
+  background: var(--cream);
   border-radius: 1.2cqw;
-  box-shadow: 0 1cqw 2cqw rgba(45, 7, 17, 0.22);
+  box-shadow: 0 1cqw 2cqw rgba(var(--purple-dark-rgb), 0.22);
   transform: rotate(-2deg);
 }
 
@@ -106,7 +106,7 @@
   left: 34%;
   width: 32%;
   height: 3cqw;
-  background: rgba(214, 92, 126, 0.55);
+  background: rgba(var(--pink-accent-rgb), 0.55);
   transform: rotate(-4deg);
 }
 
@@ -132,7 +132,7 @@
   filter:
     drop-shadow(0 0 2px #fff)
     drop-shadow(0 0 2px #fff)
-    drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+    drop-shadow(0 5px 10px rgba(var(--purple-dark-rgb), 0.24));
 }
 
 .collage-sticker img {
@@ -148,9 +148,9 @@
   height: 5%;
   border-radius: 99px;
   background:
-    linear-gradient(90deg, transparent 33%, #f1d3b3 33% 67%, transparent 67%),
-    #dfae85;
-  box-shadow: 0 0.6cqw 1.2cqw rgba(45, 7, 17, 0.25);
+    linear-gradient(90deg, transparent 33%, var(--cream) 33% 67%, transparent 67%),
+    var(--pink-accent);
+  box-shadow: 0 0.6cqw 1.2cqw rgba(var(--purple-dark-rgb), 0.25);
 }
 
 .collage-arrow { right: 4%; top: 4%; width: 13%; height: 12%; transform: rotate(10deg); }
@@ -162,7 +162,7 @@
   bottom: 3%;
   font-size: 11cqw;
   line-height: 1;
-  color: #b3163f;
+  color: var(--pink-accent);
   -webkit-text-stroke: 1cqw #fff;
   paint-order: stroke fill;
   transform: rotate(-14deg);
@@ -180,17 +180,17 @@
   font-family: "Regiletra", "Playfair Display", Georgia, serif;
   font-size: 3.2cqw;
   line-height: 1.1;
-  background: #fff8f4;
-  box-shadow: 0 0.8cqw 1.6cqw rgba(45, 7, 17, 0.18);
+  background: var(--cream);
+  box-shadow: 0 0.8cqw 1.6cqw rgba(var(--purple-dark-rgb), 0.18);
   transform: translateX(-50%) rotate(1.5deg);
   z-index: 4;
 }
 
 /* ===== El plus ===== */
-.collage-title { color: #fff8f4; } /* se perdía sobre el fondo guinda */
+.collage-title { color: var(--cream); }
 .collage-cell { transition: scale 0.25s, box-shadow 0.25s; }
 .collage-cell:hover,
-.collage-cell:active { scale: 1.2; z-index: 6; box-shadow: 0 16px 30px rgba(45, 7, 17, 0.35); }
+.collage-cell:active { scale: 1.2; z-index: 6; box-shadow: 0 16px 30px rgba(var(--purple-dark-rgb), 0.35); }
 
 @media (prefers-reduced-motion: no-preference) {
   .collage-cell { animation: collage-in 0.6s ease-out backwards; }

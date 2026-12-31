@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px 14px;
-  background: #2b1820;
+  background: var(--purple-dark);
   box-sizing: border-box;
 }
 
@@ -15,8 +15,8 @@
   width: 100%;
   max-width: 700px;
   aspect-ratio: 1 / 1;
-  background: #f4c3d3;
-  color: #6b1328;
+  background: var(--lilac-light);
+  color: var(--purple-dark);
   border-radius: 14px;
   padding: 4.5% 5%;
   display: grid;
@@ -24,7 +24,7 @@
   align-items: center;
   row-gap: 1.6cqw;
   overflow: hidden;
-  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.35);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.35);
   box-sizing: border-box;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .p2-star {
-  color: #2b6f9f;
+  color: var(--pink-accent);
   line-height: 1;
 }
 
@@ -106,7 +106,7 @@
   filter:
     drop-shadow(0 0 2px #ffffff)
     drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 6px 12px rgba(45, 7, 17, 0.22));
+    drop-shadow(0 6px 12px rgba(var(--purple-dark-rgb), 0.22));
 }
 
 /* Lista de 3 canciones */
@@ -153,8 +153,8 @@
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #e6a9be;
-  box-shadow: 0 10px 22px rgba(45, 7, 17, 0.25);
+  background: var(--lilac-light);
+  box-shadow: 0 10px 22px rgba(var(--purple-dark-rgb), 0.25);
 }
 
 .p2-cover img {
@@ -172,7 +172,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   transform: translateY(-50%);
-  box-shadow: 0 8px 16px rgba(45, 7, 17, 0.28);
+  box-shadow: 0 8px 16px rgba(var(--purple-dark-rgb), 0.28);
   z-index: 1;
   overflow: hidden;
 }
@@ -195,7 +195,7 @@
     );
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 8px 16px rgba(45, 7, 17, 0.32);
+    0 8px 16px rgba(var(--purple-dark-rgb), 0.32);
 }
 
 .p2-disc-grooves {
@@ -204,7 +204,7 @@
   background: repeating-radial-gradient(
     circle at center,
     rgba(255, 255, 255, 0.11) 0 1px,
-    rgba(0, 0, 0, 0.35) 1.5px 3.5px
+    rgba(var(--purple-dark-rgb), 0.35) 1.5px 3.5px
   );
   opacity: 0.75;
   pointer-events: none;
@@ -227,7 +227,7 @@
   font-style: normal;
   font-size: 7.8cqw;
   line-height: 0.94;
-  color: #6b1328;
+  color: var(--purple-dark);
   text-decoration: none;
 }
 
@@ -240,13 +240,13 @@
   height: 100%;
   display: grid;
   place-items: center;
-  border: 1.5px dashed rgba(107, 19, 40, 0.45);
+  border: 1.5px dashed rgba(var(--purple-dark-rgb), 0.45);
   border-radius: 8px;
-  background: #e9b2c5;
+  background: var(--lilac-light);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 2.3cqw;
   font-weight: 700;
-  color: #6b1328;
+  color: var(--purple-dark);
 }
 
 /* ===== Mismas proporciones que la primera página =====
@@ -330,7 +330,7 @@
   padding: 20px;
   box-sizing: border-box;
   overflow-y: auto;
-  background: rgba(30, 8, 16, 0.75);
+  background: rgba(var(--purple-dark-rgb), 0.75);
 }
 
 .why-card {
@@ -342,9 +342,9 @@
   box-sizing: border-box;
   text-align: center;
   border-radius: 16px;
-  background: #fbe3ea;
-  color: #6b1328;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+  background: var(--lilac-light);
+  color: var(--purple-dark);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.4);
 }
 
 .why-close {
@@ -355,8 +355,8 @@
   height: 34px;
   border: 0;
   border-radius: 50%;
-  background: #8e142f;
-  color: #fff;
+  background: var(--purple-main);
+  color: var(--cream);
   cursor: pointer;
 }
 
@@ -395,8 +395,8 @@
   padding: 10px 22px;
   border: 0;
   border-radius: 99px;
-  background: #8e142f;
-  color: #fff;
+  background: var(--purple-main);
+  color: var(--cream);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
   cursor: pointer;
@@ -424,7 +424,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fff;
-  color: #8e142f;
+  color: var(--purple-dark);
   font-size: clamp(0.8rem, 2.5vw, 1.1rem);
 }
 
@@ -432,7 +432,7 @@
 .p2-page {
   background:
     radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
-    #f4c3d3;
+    var(--lilac-light);
 }
 .p2-disc { transform: none; translate: 0 -50%; transition: translate 0.4s; }
 .p2-row:hover .p2-disc { translate: 10% -50%; }

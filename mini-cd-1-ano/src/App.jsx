@@ -115,7 +115,7 @@ export default function App() {
           alignItems: "center",
           justifyContent: "center",
           padding: "8px 10px",
-          background: "rgba(26, 12, 18, 0.92)",
+          background: "rgba(var(--purple-dark-rgb), 0.92)",
           backdropFilter: "blur(6px)",
         }}
       >

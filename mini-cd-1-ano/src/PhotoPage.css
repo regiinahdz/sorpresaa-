@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px 14px;
-  background: #2b1820;
+  background: var(--purple-dark);
 }
 
 .photo-page {
@@ -13,10 +13,10 @@
   width: 100%;
   max-width: 440px;
   aspect-ratio: 1 / 1;
-  background: #f4c3d3;
+  background: var(--lilac-light);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+  box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.42);
 }
 
 .photo-img {
@@ -33,7 +33,7 @@
   place-items: center;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
-  color: #6b1328;
+  color: var(--purple-dark);
 }
 
 /* Sticker interactivo */
@@ -64,7 +64,7 @@
   filter:
     drop-shadow(0 0 2px #ffffff)
     drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+    drop-shadow(0 6px 12px rgba(var(--purple-dark-rgb), 0.28));
 }
 
 .photo-sticker-btn.is-playing {
@@ -83,9 +83,9 @@
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  border: 1.5px dashed #fff4f7;
-  background: rgba(43, 24, 32, 0.72);
-  color: #fff4f7;
+  border: 1.5px dashed var(--cream);
+  background: rgba(var(--purple-dark-rgb), 0.72);
+  color: var(--cream);
   display: grid;
   place-items: center;
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -103,9 +103,9 @@
   gap: 7px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(43, 24, 32, 0.78);
+  background: rgba(var(--purple-dark-rgb), 0.78);
   backdrop-filter: blur(6px);
-  color: #fff4f7;
+  color: var(--cream);
   font-family: "Regiletra", "Plus Jakarta Sans", sans-serif;
   font-size: 0.95rem;
   line-height: 1;
@@ -123,7 +123,7 @@
   width: 2.5px;
   height: 11px;
   border-radius: 2px;
-  background: #ffd6e3;
+  background: var(--pink-accent);
   animation: photo-eq 0.7s ease-in-out infinite;
 }
 
@@ -152,7 +152,7 @@
   aspect-ratio: 4 / 5;
   background:
     radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
-    #f4c3d3;
+    var(--lilac-light);
 }
 
 .photo-img,
@@ -162,9 +162,9 @@
   top: 4cqw;
   width: 92cqw;
   height: 99cqw;
-  border: 1.5cqw solid #fffaf7;
+  border: 1.5cqw solid var(--cream);
   box-sizing: border-box;
-  box-shadow: 0 2cqw 4cqw rgba(45, 7, 17, 0.25);
+  box-shadow: 0 2cqw 4cqw rgba(var(--purple-dark-rgb), 0.25);
 }
 
 /* cinta */
@@ -175,7 +175,7 @@
   left: 36cqw;
   width: 28cqw;
   height: 6cqw;
-  background: rgba(233, 154, 176, 0.8);
+  background: rgba(var(--pink-accent-rgb), 0.8);
   rotate: -3deg;
   z-index: 2;
   pointer-events: none;
@@ -188,7 +188,7 @@
   bottom: 7cqw;
   font-size: 7cqw;
   line-height: 1;
-  color: #a81f45;
+  color: var(--purple-dark);
   pointer-events: none;
 }
 

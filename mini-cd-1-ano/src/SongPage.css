@@ -21,8 +21,8 @@
   max-width: 700px;
   aspect-ratio: 993 / 960;
   overflow: hidden;
-  background: #fbc9d4;
-  box-shadow: 0 14px 34px rgba(45, 7, 17, 0.3);
+  background: var(--lilac-light);
+  box-shadow: 0 14px 34px rgba(var(--purple-dark-rgb), 0.3);
 }
 
 .song-page *,
@@ -33,7 +33,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #a81f45;
+  color: var(--purple-dark);
   pointer-events: none;
 }
 
@@ -46,7 +46,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-.song-title { margin: 0; color: #8d0f31; font-weight: 400; }
+.song-title { margin: 0; color: var(--purple-dark); font-weight: 400; }
 
 .song-title-top,
 .song-title-sub {
@@ -78,7 +78,7 @@ img.song-sticker {
     drop-shadow(-0.5cqw 0 0 #fff)
     drop-shadow(0 0.5cqw 0 #fff)
     drop-shadow(0 -0.5cqw 0 #fff)
-    drop-shadow(0 0.8cqw 1.2cqw rgba(45, 7, 17, 0.25));
+    drop-shadow(0 0.8cqw 1.2cqw rgba(var(--purple-dark-rgb), 0.25));
 }
 
 .song-page .song-sticker--tl { left: 11%; top: 31%; width: 25%; height: 25%; }
@@ -98,7 +98,7 @@ img.song-sticker {
   justify-content: space-between;
   border-radius: 3.4cqw;
   background: linear-gradient(160deg, #eeeced, #cfc8cb);
-  box-shadow: 0 2cqw 3.5cqw rgba(45, 7, 17, 0.35), inset 0 0 0.6cqw #fff;
+  box-shadow: 0 2cqw 3.5cqw rgba(var(--purple-dark-rgb), 0.35), inset 0 0 0.6cqw #fff;
   transform: rotate(-7deg);
   z-index: 5;
 }
@@ -113,12 +113,12 @@ img.song-sticker {
   border: 0.45cqw solid #25252b;
   border-radius: 1.2cqw;
   background:
-    radial-gradient(circle at 50% 0%, rgba(124, 92, 168, 0.35), transparent 65%),
+    radial-gradient(circle at 50% 0%, rgba(var(--lilac-accent-rgb), 0.35), transparent 65%),
     linear-gradient(180deg, #271d33 0%, #16111c 70%, #121214 100%);
   color: #f6f4f9;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 2px 8px rgba(0, 0, 0, 0.55);
+    inset 0 2px 8px rgba(var(--purple-dark-rgb), 0.55);
 }
 
 .song-now { display: flex; align-items: center; gap: 1.2cqw; }
@@ -129,7 +129,7 @@ img.song-sticker {
   overflow: hidden;
   border-radius: 0.7cqw;
   background: #1c1624;
-  box-shadow: 0 0.8cqw 1.8cqw rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0.8cqw 1.8cqw rgba(var(--purple-dark-rgb), 0.45);
 }
 
 .song-info { min-width: 0; }
@@ -198,7 +198,7 @@ img.song-sticker {
   cursor: pointer;
 }
 
-.song-page.is-playing .song-center-btn { background: #f4a9bf; }
+.song-page.is-playing .song-center-btn { background: var(--pink-accent); }
 
 /* Polaroid y póster */
 .song-polaroid,
@@ -206,7 +206,7 @@ img.song-sticker {
   position: absolute;
   margin: 0;
   background: #fbf9f8;
-  box-shadow: 0 1.2cqw 2.4cqw rgba(45, 7, 17, 0.25);
+  box-shadow: 0 1.2cqw 2.4cqw rgba(var(--purple-dark-rgb), 0.25);
 }
 
 .song-polaroid {
@@ -226,7 +226,7 @@ img.song-sticker {
   right: -3.5cqw;
   width: 11cqw;
   height: 3.6cqw;
-  background: rgba(226, 124, 150, 0.6);
+  background: rgba(var(--pink-accent-rgb), 0.6);
   transform: rotate(38deg);
 }
 
@@ -245,11 +245,11 @@ img.song-sticker {
   height: 100%;
   display: grid;
   place-items: center;
-  border: 1.5px dashed rgba(107, 19, 40, 0.45);
+  border: 1.5px dashed rgba(var(--purple-dark-rgb), 0.45);
   background: rgba(255, 255, 255, 0.4);
   font-family: "Regiletra", sans-serif;
   font-size: 2.6cqw;
-  color: #6b1328;
+  color: var(--purple-dark);
 }
 
 /* el posicionamiento de los stickers gana sobre el placeholder */

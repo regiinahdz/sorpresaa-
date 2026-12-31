@@ -37,24 +37,24 @@ export default function LetterPage({
           <path
             d="M 88 26 H 912 A 62 62 0 0 0 974 88 V 912 A 62 62 0 0 0 912 974 H 88 A 62 62 0 0 0 26 912 V 88 A 62 62 0 0 0 88 26 Z"
             fill="none"
-            stroke="rgba(255, 226, 234, 0.55)"
+            stroke="rgba(var(--lilac-accent-rgb), 0.55)"
             strokeWidth="2.5"
           />
           <path
             d="M 52 34 Q 54 50 70 52 Q 54 54 52 70 Q 50 54 34 52 Q 50 50 52 34 Z"
-            fill="#ffdbe5"
+            fill="var(--lilac-accent)"
           />
           <path
             d="M 948 34 Q 950 50 966 52 Q 950 54 948 70 Q 946 54 930 52 Q 946 50 948 34 Z"
-            fill="#ffdbe5"
+            fill="var(--lilac-accent)"
           />
           <path
             d="M 52 930 Q 54 946 70 948 Q 54 950 52 966 Q 50 950 34 948 Q 50 946 52 930 Z"
-            fill="#ffdbe5"
+            fill="var(--lilac-accent)"
           />
           <path
             d="M 948 930 Q 950 946 966 948 Q 950 950 948 966 Q 946 950 930 948 Q 946 946 948 930 Z"
-            fill="#ffdbe5"
+            fill="var(--lilac-accent)"
           />
         </svg>
 
@@ -66,7 +66,7 @@ export default function LetterPage({
               <path
                 d="M 10 64 C 110 70, 225 56, 248 26 C 258 12, 240 6, 232 22 C 224 8, 206 16, 218 32 C 234 52, 315 66, 410 56"
                 fill="none"
-                stroke="#d85b81"
+                stroke="var(--lilac-accent)"
                 strokeWidth="3.2"
                 strokeLinecap="round"
               />
@@ -90,27 +90,27 @@ export default function LetterPage({
                     width="224"
                     height="146"
                     rx="10"
-                    fill="#fbf4ec"
-                    stroke="#6d4337"
+                    fill="var(--cream)"
+                    stroke="var(--purple-dark)"
                     strokeWidth="4"
                   />
                   <path
                     d="M 22 164 L 106 96 M 238 164 L 154 96"
-                    stroke="#6d4337"
+                    stroke="var(--purple-dark)"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                   />
                   <path
                     d="M 22 26 L 130 112 L 238 26"
-                    fill="#f3e6d8"
-                    stroke="#6d4337"
+                    fill="var(--cream)"
+                    stroke="var(--purple-dark)"
                     strokeWidth="4"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M 130 132 C 130 132, 96 108, 96 86 C 96 72, 108 64, 120 68 C 125 70, 128 74, 130 78 C 132 74, 135 70, 140 68 C 152 64, 164 72, 164 86 C 164 108, 130 132, 130 132 Z"
-                    fill="#c81d42"
-                    stroke="#6d4337"
+                    fill="var(--pink-accent)"
+                    stroke="var(--purple-dark)"
                     strokeWidth="3.5"
                   />
                 </g>

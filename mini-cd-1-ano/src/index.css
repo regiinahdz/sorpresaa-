@@ -23,17 +23,31 @@
 }
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --purple-main: #4500AD;
+  --purple-dark: #1E0847;
+  --lilac-light: #E4D6FF;
+  --cream: #FFF8F0;
+  --lilac-accent: #B99CFF;
+  --pink-accent: #FF9EC4;
+
+  --purple-main-rgb: 69, 0, 173;
+  --purple-dark-rgb: 30, 8, 71;
+  --lilac-light-rgb: 228, 214, 255;
+  --cream-rgb: 255, 248, 240;
+  --lilac-accent-rgb: 185, 156, 255;
+  --pink-accent-rgb: 255, 158, 196;
+
+  --text: var(--purple-dark);
+  --text-h: var(--purple-dark);
+  --bg: var(--cream);
+  --border: rgba(var(--purple-dark-rgb), 0.15);
+  --code-bg: var(--lilac-light);
+  --accent: var(--purple-main);
+  --accent-bg: rgba(var(--purple-main-rgb), 0.1);
+  --accent-border: rgba(var(--purple-main-rgb), 0.5);
+  --social-bg: rgba(var(--lilac-light-rgb), 0.5);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(var(--purple-dark-rgb), 0.1) 0 10px 15px -3px, rgba(var(--purple-dark-rgb), 0.05) 0 4px 6px -2px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -56,17 +70,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
+    --text: var(--cream);
+    --text-h: var(--cream);
+    --bg: var(--purple-dark);
+    --border: rgba(var(--lilac-accent-rgb), 0.3);
+    --code-bg: var(--purple-dark);
+    --accent: var(--lilac-accent);
+    --accent-bg: rgba(var(--lilac-accent-rgb), 0.15);
+    --accent-border: rgba(var(--lilac-accent-rgb), 0.5);
+    --social-bg: rgba(var(--lilac-accent-rgb), 0.15);
     --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+      rgba(var(--purple-dark-rgb), 0.4) 0 10px 15px -3px, rgba(var(--purple-dark-rgb), 0.25) 0 4px 6px -2px;
   }
 
   #social .button-icon {
