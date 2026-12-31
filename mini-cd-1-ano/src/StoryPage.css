@@ -297,26 +297,19 @@
 .story-copy-bottom { font-size: 3.2cqw; }
 
 /* ===== Celular: tarjeta vertical y letra grande ===== */
-@media (max-width: 640px) {
-  .story-stage { padding: 12px 10px; }
 
-  .story-page { aspect-ratio: 100 / 170; }
-
-  .story-page::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1700' fill='none' stroke='%23B99CFF' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(575 70) rotate(-14) scale(1.3)'/%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(605 42) rotate(12) scale(0.8)'/%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(505 900) rotate(14) scale(1.2)'/%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(955 1225) rotate(12) scale(1)'/%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(60 1660) rotate(-12) scale(1.3)'/%3E%3Cpath d='M0 9C-20-4-12-21 0-9C12-21 20-4 0 9Z' transform='translate(925 1655) rotate(14) scale(1)'/%3E%3Cpath d='M0-18Q3-3 14 0Q3 3 0 18Q-3 3-14 0Q-3-3 0-18Z' transform='translate(55 110) rotate(0) scale(1)'/%3E%3Cpath d='M0-18Q3-3 14 0Q3 3 0 18Q-3 3-14 0Q-3-3 0-18Z' transform='translate(500 1080) rotate(0) scale(1)'/%3E%3Cpath d='M0-18Q3-3 14 0Q3 3 0 18Q-3 3-14 0Q-3-3 0-18Z' transform='translate(45 745) rotate(0) scale(0.8)'/%3E%3Cpath d='M0-18Q3-3 14 0Q3 3 0 18Q-3 3-14 0Q-3-3 0-18Z' transform='translate(955 745) rotate(0) scale(0.9)'/%3E%3Cpath d='M0-18Q3-3 14 0Q3 3 0 18Q-3 3-14 0Q-3-3 0-18Z' transform='translate(500 1665) rotate(0) scale(0.9)'/%3E%3C/svg%3E");
-  }
-
-  .story-block-top { top: 19cqw; left: 7cqw; width: 86cqw; }
-
-  .story-copy-top,
-  .story-copy-bottom { font-size: 4.3cqw; line-height: 1.15; }
-
-  .polaroid-1 { top: 4cqw; left: 66cqw; width: 25cqw; }
-  .polaroid-2 { top: 80cqw; right: 8cqw; width: 34cqw; }
-  .polaroid-3 { top: 78cqw; bottom: auto; left: 8cqw; width: 39cqw; }
-
-  .story-sticker { top: 110cqw; bottom: auto; left: 37cqw; width: 22cqw; }
-
-  .story-block-bottom { top: 128cqw; right: 7cqw; width: 86cqw; }
-  .story-title-mid { font-size: 11cqw; }
+/* Notita sobre la foto de abajo a la izquierda */
+.story-photo-note {
+  position: absolute;
+  left: 47%;
+  bottom: 4.5%;
+  width: 39%;
+  margin: 0;
+  z-index: 3;
+  font-family: "Regiletra", "Dancing Script", cursive;
+  font-size: 2.7cqw;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--purple-main);
+  rotate: -2deg;
 }

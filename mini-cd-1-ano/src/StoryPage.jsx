@@ -39,6 +39,7 @@ export default function StoryPage({
   sticker = "gatolindo.png",
   topText = "Te conozco hace años, pero nunca pensé que te convertirías en mi persona favorita. Todo empezó cuando regresamos a hablar después de tanto tiempo (y pensé que me odiabas mucho), y como a la semana me mandaste mensaje, y desde ese mensaje ya no hemos dejado de hablar diario y de compartir momentos juntos. Hemos pasado por muchas cosas y hemos aprendido mucho el uno del otro, y eso me hace sentir muy feliz y agradecida de tenerte en mi vida.",
   bottomText = "Has sido mi primera vez de muchas cosas (diría que de todo) y te juro que no cambiaría nada de lo que hemos vivido. Gracias por todo lo que hemos pasado. Espero que nuestra historia se siga llenando de momentos bonitos y que nunca termine.",
+  photoNote = "(para mí esta fue nuestra primera foto, creo que es otra pero no las tengo pq me odias)",
 }) {
   const hasSticker = Boolean(sticker);
 
@@ -67,6 +68,11 @@ export default function StoryPage({
           <h2 className="story-title-mid">Historia</h2>
           <p className="story-copy-bottom">{formatText(bottomText)}</p>
         </div>
+
+        <p className="story-photo-note">
+          <span aria-hidden="true">← </span>
+          {formatText(photoNote)}
+        </p>
       </section>
     </div>
   );

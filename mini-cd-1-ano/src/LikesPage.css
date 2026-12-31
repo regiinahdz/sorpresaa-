@@ -195,56 +195,6 @@
 @keyframes likes-bob { 50% { translate: 0 -1.3cqw; } }
 @keyframes likes-twinkle { 50% { opacity: 0.3; } }
 
-@media (max-width: 640px) {
-  .likes-stage { padding: 12px 8px; }
-  .likes-reason { font-size: 3.4cqw; }
-}
+
 
 /* ===== Celular: todo en vertical, con letra grande ===== */
-@media (max-width: 640px) {
-  .likes-page {
-    aspect-ratio: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    justify-content: center;
-    padding: 6% 4%;
-    box-sizing: border-box;
-  }
-
-  .likes-title { width: 100%; padding-top: 19cqw; text-align: center; }
-  .likes-page .likes-title-top,
-  .likes-page .likes-title-sub {
-    position: static;
-    display: block;
-    transform: none;
-  }
-  .likes-page .likes-title-top { font-size: 20cqw; }
-  .likes-page .likes-title-sub { font-size: 9cqw; }
-
-  .likes-snoopy { left: auto; right: 4%; top: 2%; width: 22cqw; height: 22cqw; }
-  .likes-doodles { display: none; } /* las flechas solo van en pantalla grande */
-
-  .likes-polaroid {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 70cqw;
-    margin: 6cqw 15cqw;
-  }
-
-  .likes-page .likes-reason {
-    position: static;
-    transform: none;
-    width: 50%;
-    box-sizing: border-box;
-    padding: 3cqw 1.5cqw;
-    font-size: 5cqw;
-  }
-  .likes-page .likes-reason--bc { width: 100%; }
-  .likes-reason::before {
-    content: "♡";
-    display: block;
-    color: var(--lilac-accent);
-  }
-}

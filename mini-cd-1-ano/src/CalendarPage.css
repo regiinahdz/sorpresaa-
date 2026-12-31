@@ -283,20 +283,3 @@
 @keyframes cal-pop { from { opacity: 0; translate: 0 3cqw; } }
 
 /* ===== Celular: tarjeta vertical y letra grande ===== */
-@media (max-width: 640px) {
-  .cal-stage { padding: 12px 10px; }
-  .cal-page { aspect-ratio: 100 / 155; }
-
-  .cal-title { font-size: 19cqw; margin-bottom: 4cqw; }
-  .cal-head { font-size: 5cqw; }
-  .cal-cell { aspect-ratio: 1 / 1.25; }
-  .cal-num { font-size: 6cqw; }
-  .cal-cell.is-highlight::after { font-size: 7cqw; }
-
-  .cal-footer { flex-wrap: wrap; justify-content: space-around; }
-  .cal-note { order: -1; flex: 0 0 100%; font-size: 5.4cqw; }
-  .cal-stamp,
-  .cal-sticker { width: 23cqw; height: 23cqw; }
-
-  .cal-popover-text { font-size: 5.4cqw; }
-}

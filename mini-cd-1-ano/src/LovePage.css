@@ -103,8 +103,8 @@
   max-width: 700px;
   box-sizing: border-box;
   background:
-    radial-gradient(rgba(255, 255, 255, 0.09) 18%, transparent 20%) 0 0 / 26px 26px,
-    var(--purple-main);
+    radial-gradient(rgba(var(--purple-main-rgb), 0.12) 18%, transparent 20%) 0 0 / 26px 26px,
+    var(--lilac-light);
 }
 
 .love-page::before {
@@ -171,11 +171,3 @@
 @keyframes love-in { from { opacity: 0; translate: 0 3cqw; } }
 
 /* ===== Celular ===== */
-@media (max-width: 640px) {
-  .love-stage { padding: 12px 10px; }
-  .love-page { aspect-ratio: 100 / 155; }
-  .love-def { top: 25%; bottom: 23%; left: 6%; right: 6%; padding: 5cqw 7cqw; }
-  .love-def .love-title { font-size: 18cqw; }
-  .love-ipa { font-size: 5cqw; }
-  .love-meaning { font-size: 6.2cqw; gap: 3cqw; }
-}

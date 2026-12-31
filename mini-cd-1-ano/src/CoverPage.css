@@ -1,0 +1,389 @@
+.cover-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  background: #2b1820;
+}
+
+.cover-page {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #7c5ea2;
+  box-shadow: 0 22px 48px rgba(45, 7, 17, 0.42);
+}
+
+.cover-page *,
+.cover-page *::before,
+.cover-page *::after {
+  box-sizing: border-box;
+}
+
+/* Papeles, cintas y detalles */
+.cover-craft {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cover-craft--fondo { z-index: 1; }
+.cover-craft--encima { z-index: 6; }
+
+.cover-hoja {
+  filter: drop-shadow(0 0.6cqw 0.9cqw rgba(30, 5, 40, 0.35));
+}
+
+/* Textura de papel */
+.cover-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Slots y placeholders */
+.cover-slot {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cover-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4px;
+  border: 1.5px dashed rgba(69, 0, 173, 0.45);
+  background: rgba(245, 238, 221, 0.65);
+  color: #4500ad;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.1cqw;
+  font-weight: 700;
+}
+
+/* Tira fotográfica izquierda */
+.cover-strip {
+  position: absolute;
+  left: 5%;
+  top: 10%;
+  width: 21%;
+  height: 75%;
+  padding: 1.4cqw;
+  background: #f5eedd;
+  transform: rotate(-3deg);
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1.2cqw;
+  box-shadow: 0 1.4cqw 2.6cqw rgba(0, 0, 0, 0.28);
+  z-index: 3;
+}
+
+.cover-tape {
+  position: absolute;
+  width: 10cqw;
+  height: 3.2cqw;
+  background: rgba(232, 213, 196, 0.85);
+  z-index: 6;
+}
+
+.cover-tape--strip {
+  top: -1.4cqw;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+/* Corazón arriba derecha */
+.cover-heart-wrap {
+  position: absolute;
+  top: 3%;
+  right: 4.5%;
+  width: 28%;
+  aspect-ratio: 1 / 0.95;
+  filter: drop-shadow(0 1.2cqw 2.2cqw rgba(0, 0, 0, 0.28));
+  z-index: 4;
+}
+
+.cover-heart-shape {
+  width: 100%;
+  height: 100%;
+  background: #f5eedd;
+  clip-path: url(#cover-heart-clip);
+}
+
+.cover-heart-slot {
+  clip-path: url(#cover-heart-clip);
+  transform: scale(0.92);
+}
+
+/* Polaroid abajo izquierda */
+.cover-polaroid {
+  position: absolute;
+  left: 20.5%;
+  bottom: -2%;
+  width: 25.5%;
+  height: 23%;
+  padding: 1.3cqw 1.3cqw 3.8cqw;
+  background: #fbf9f8;
+  transform: rotate(7deg);
+  box-shadow: 0 1.2cqw 2.4cqw rgba(0, 0, 0, 0.28);
+  z-index: 4;
+}
+
+.cover-tape--polaroid {
+  top: -1.4cqw;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* Mini foto tipo estampilla */
+.cover-stamp {
+  position: absolute;
+  right: 11.5%;
+  bottom: 24%;
+  width: 9%;
+  aspect-ratio: 1 / 1.1;
+  padding: 0.8cqw;
+  background: #f5eedd;
+  transform: rotate(-7deg);
+  border: 0.3cqw dotted #cbbba0;
+  box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+/* Recortes gigantes R + J < 3 */
+.cover-cutouts {
+  position: absolute;
+  left: 29%;
+  top: 27%;
+  width: 44%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+}
+
+.cover-row-top,
+.cover-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+}
+
+.cover-cut {
+  display: inline-grid;
+  place-items: center;
+  font-family: "Calistoga", "Playfair Display", serif;
+  font-size: 15.5cqw;
+  line-height: 0.9;
+  padding: 1.2cqw 2cqw;
+  box-shadow: 0 0.8cqw 1.8cqw rgba(0, 0, 0, 0.26);
+}
+
+.cover-cut--r {
+  background: #e9dfd0;
+  color: #1e1c21;
+  transform: rotate(-5deg);
+}
+
+.cover-cut--plus {
+  font-size: 8.5cqw;
+  padding: 1cqw 1.5cqw;
+  background: #efe7db;
+  color: #1e1c21;
+  transform: rotate(2deg);
+}
+
+.cover-cut--j {
+  background: #232026;
+  color: #efe7db;
+  transform: rotate(4deg);
+}
+
+.cover-cut--lt {
+  font-size: 13cqw;
+  background: #e9dfd0;
+  color: #1e1c21;
+  transform: rotate(-8deg);
+}
+
+.cover-cut--3 {
+  font-size: 14cqw;
+  background: #232026;
+  color: #efe7db;
+  transform: rotate(3deg);
+}
+
+.cover-doodle-heart {
+  font-size: 7.5cqw;
+  color: #16111c;
+  margin-right: 0.8cqw;
+  transform: rotate(-14deg);
+}
+
+/* Etiqueta para Jorge */
+.cover-tag-jorge {
+  position: absolute;
+  left: 41%;
+  top: 66%;
+  padding: 1.2cqw 2.6cqw;
+  background: #f5eedd;
+  color: #16111c;
+  font-family: "Regiletra", "Dancing Script", cursive;
+  font-size: 3.4cqw;
+  transform: rotate(-5deg);
+  box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+  z-index: 5;
+}
+
+/* Cassette */
+.cover-cassette {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  width: 33%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 1cqw 1.6cqw rgba(0, 0, 0, 0.32));
+  z-index: 5;
+}
+
+.cover-reel {
+  stroke: #2a1638;
+  stroke-width: 2.5;
+  animation: cover-spin 4s linear infinite;
+}
+
+@keyframes cover-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Stickers */
+.cover-sticker {
+  position: absolute;
+  z-index: 6;
+}
+
+.cover-sticker.has-img img {
+  object-fit: contain;
+}
+
+/* Stickers en su lugar original, más grandes */
+.cover-sticker--cat1 { left: 27.5%; top: 2%; width: 19%; height: 17%; }
+.cover-sticker--cat2 { left: 50%; top: 1.5%; width: 19%; height: 18%; }
+.cover-sticker--bunnies { right: 1%; top: 33%; width: 20%; height: 20%; }
+.cover-sticker--bunny-b { left: 0.5%; bottom: 1%; width: 19%; height: 19%; }
+
+.cover-sticker.has-img img {
+  filter: drop-shadow(0 0.6cqw 0.8cqw rgba(20, 0, 30, 0.55));
+}
+
+/* Doodles */
+.cover-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #16111c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Latido del corazón dibujado */
+.cover-doodle-heart {
+  animation: cover-beat 1.6s ease-in-out infinite;
+}
+
+@keyframes cover-beat {
+  0%, 40%, 100% { scale: 1; }
+  20% { scale: 1.18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-reel,
+  .cover-doodle-heart { animation: none; }
+}
+
+/* Iniciales centradas */
+.cover-cutouts { left: 28%; top: 33%; width: 44%; }
+.cover-row-bottom { position: relative; }
+.cover-doodle-heart {
+  position: absolute;
+  right: calc(50% + 14cqw);
+  margin: 0;
+}
+.cover-tag-jorge { left: 50%; top: 71%; translate: -50% 0; white-space: nowrap; }
+
+/* Para que nada se encime */
+.cover-stamp { right: 8%; bottom: 33%; }
+.cover-cassette { width: 27%; }
+
+/* Portada siempre centrada y completa en la pantalla */
+.cover-stage {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.cover-page {
+  flex-shrink: 0;
+  margin: auto;
+  width: min(700px, 100vw - 28px, 100dvh - 40px);
+}
+
+.cover-heart-wrap { width: 26%; right: 4%; }
+
+/* Iniciales y etiqueta al centro del espacio libre, junto a la tira */
+.cover-cutouts { left: 34%; }
+.cover-tag-jorge { left: 56%; }
+
+/* Corazón con máscara: se ve igual en todos los navegadores */
+.cover-heart-shape,
+.cover-heart-slot {
+  clip-path: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 97C6 68 0 44 0 29C0 12 13 2 27 2C39 2 47 9 50 17C53 9 61 2 73 2C87 2 100 12 100 29C100 44 94 68 50 97Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 97C6 68 0 44 0 29C0 12 13 2 27 2C39 2 47 9 50 17C53 9 61 2 73 2C87 2 100 12 100 29C100 44 94 68 50 97Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Centrado dentro de cualquier contenedor */
+.cover-stage {
+  position: relative;
+  inset: auto;
+  align-self: stretch;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100dvh;
+  margin-inline: auto;
+}
+
+/* Estrellas que quedaban tapadas por la J */
+.cover-doodles path:nth-of-type(2),
+.cover-doodles path:nth-of-type(4) { display: none; }

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-// 0. CoverPage (aún no la tienes)
+import { useEffect, useRef, useState } from "react";
+import CoverPage from "./CoverPage";
 import LovePage from "./LovePage";
 import LetterPage from "./LetterPage";
 import StoryPage from "./StoryPage";
@@ -12,21 +12,21 @@ import SongPage from "./SongPage";
 import SongsListPage from "./SongsListPage";
 import SongsPartTwoPage from "./SongsPartTwoPage";
 import FinalLetterPage from "./FinalLetterPage";
-// 13. BackCoverPage (aún no la tienes)
+import BackCoverPage from "./BackCoverPage";
+import "./App.css";
 
-const ALL_PAGES = [
-  // { id: "cover", label: "0. Portada", component: CoverPage, props: {} },
-  { id: "love", label: "1. LovePage", component: LovePage, props: {} },
-  { id: "letter", label: "2. LetterPage", component: LetterPage, props: {} },
-  { id: "story", label: "3. StoryPage", component: StoryPage, props: {} },
-  { id: "photo", label: "4. PhotoPage", component: PhotoPage, props: {} },
-  { id: "calendar", label: "5. CalendarPage", component: CalendarPage, props: {} },
-  { id: "novios", label: "6. NoviosPage", component: NoviosPage, props: {} },
-  { id: "collage", label: "7. CollagePage", component: CollagePage, props: {} },
-  { id: "likes", label: "8. LikesPage", component: LikesPage, props: {} },
+const PAGES = [
+  { id: "cover", component: CoverPage, props: {} },
+  { id: "love", component: LovePage, props: {} },
+  { id: "letter", component: LetterPage, props: {} },
+  { id: "story", component: StoryPage, props: {} },
+  { id: "photo", component: PhotoPage, props: {} },
+  { id: "calendar", component: CalendarPage, props: {} },
+  { id: "novios", component: NoviosPage, props: {} },
+  { id: "collage", component: CollagePage, props: {} },
+  { id: "likes", component: LikesPage, props: {} },
   {
     id: "song",
-    label: "9. SongPage",
     component: SongPage,
     props: {
       songTitle: "Something About Us",
@@ -40,7 +40,6 @@ const ALL_PAGES = [
   },
   {
     id: "songs-list",
-    label: "10. SongsListPage",
     component: SongsListPage,
     props: {
       catsSticker: "minionss.png",
@@ -48,109 +47,115 @@ const ALL_PAGES = [
   },
   {
     id: "songs-part-two",
-    label: "11. SongsPartTwoPage",
     component: SongsPartTwoPage,
     props: {},
   },
   {
     id: "final-letter",
-    label: "12. FinalLetterPage",
     component: FinalLetterPage,
     props: {
       recipient: "Jorge:",
     },
   },
-  // { id: "back-cover", label: "13. Contraportada", component: BackCoverPage, props: {} },
+  { id: "back-cover", component: BackCoverPage, props: {} },
 ];
 
-// Deja solo el id que quieras revisar/personalizar ahorita (o pon todos para el flipbook)
-const ACTIVE_PAGES = ALL_PAGES.filter((p) =>
-  [
-    "love",
-    "letter",
-    "story",
-    "photo",
-    "calendar",
-    "novios",
-    "collage",
-    "likes",
-    "song",
-    "songs-list",
-    "songs-part-two",
-    "final-letter",
-  ].includes(p.id)
-);
-
 export default function App() {
+  const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState("next");
+  const touch = useRef(null);
+  const [saliendo, setSaliendo] = useState(null); // hoja que se está pasando
 
-  const safeIndex = Math.min(index, Math.max(0, ACTIVE_PAGES.length - 1));
-  const current = ACTIVE_PAGES[safeIndex];
-  const PageComponent = current?.component;
-
-  // Pausa cualquier audio anterior al cambiar de página
   useEffect(() => {
-    document.querySelectorAll("audio").forEach((el) => el.pause());
-  }, [safeIndex]);
+    if (saliendo === null) return;
+    const t = setTimeout(() => setSaliendo(null), 700);
+    return () => clearTimeout(t);
+  }, [saliendo]);
 
-  if (!current || !PageComponent) {
+  // Pausa la música antes de cambiar de página
+  const pausar = () => document.querySelectorAll("audio").forEach((a) => a.pause());
+
+  const irA = (i) => {
+    if (saliendo !== null || i < 0 || i >= PAGES.length) return;
+    pausar();
+    setDir(i > index ? "next" : "prev");
+    setSaliendo(index);
+    setIndex(i);
+  };
+
+  const cerrar = () => {
+    pausar();
+    setSaliendo(null);
+    setIndex(0);
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const alTeclear = (e) => {
+      if (e.key === "ArrowRight") irA(index + 1);
+      if (e.key === "ArrowLeft") irA(index - 1);
+    };
+    window.addEventListener("keydown", alTeclear);
+    return () => window.removeEventListener("keydown", alTeclear);
+  });
+
+  const alTocar = (e) => {
+    const ignorar = e.target.closest("input, button, audio, .why-backdrop, [data-no-swipe]");
+    const conZoom = e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.05;
+    touch.current = ignorar || conZoom ? null : e.touches[0];
+  };
+
+  const alSoltar = (e) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.clientX;
+    const dy = e.changedTouches[0].clientY - touch.current.clientY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      irA(index + (dx < 0 ? 1 : -1));
+    }
+    touch.current = null;
+  };
+
+  if (!open) {
     return (
-      <main style={{ padding: 24, fontFamily: "sans-serif" }}>
-        Activa al menos una página en <code>ACTIVE_PAGES</code>.
+      <main className="disco-inicio">
+        <button type="button" className="disco-cd" onClick={() => setOpen(true)} aria-label="Abrir el disco">
+          <span className="disco-brillo" />
+          <span className="disco-centro">R ♡ J</span>
+        </button>
+        <p>toca el disco</p>
       </main>
     );
   }
 
   return (
-    <div className="flipbook-app">
-      <nav
-        aria-label="Páginas del mini-CD"
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 6,
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "8px 10px",
-          background: "rgba(var(--purple-dark-rgb), 0.92)",
-          backdropFilter: "blur(6px)",
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setIndex((i) => Math.max(0, i - 1))}
-          disabled={safeIndex === 0}
-        >
-          ←
-        </button>
+    <main className="disco-vista">
+      <div className="disco-libro" onTouchStart={alTocar} onTouchEnd={alSoltar} onTouchMove={(e) => e.touches.length > 1 && (touch.current = null)}>
+        {[saliendo, index]
+          .filter((i) => i !== null)
+          .map((i) => {
+            const { id, component: Page, props } = PAGES[i];
+            let giro = "";
+            if (saliendo !== null) {
+              if (dir === "next" && i === saliendo) giro = "disco-hoja--sale";
+              else if (dir === "prev" && i === index) giro = "disco-hoja--regresa";
+              else giro = "disco-hoja--abajo";
+            }
+            return (
+              <div key={id} className={`disco-hoja ${giro}`}>
+                <Page {...props} />
+              </div>
+            );
+          })}
+      </div>
 
-        {ACTIVE_PAGES.map((page, i) => (
-          <button
-            key={page.id}
-            type="button"
-            onClick={() => setIndex(i)}
-            style={{
-              fontWeight: i === safeIndex ? 700 : 400,
-              opacity: i === safeIndex ? 1 : 0.72,
-            }}
-          >
-            {page.label}
-          </button>
-        ))}
-
-        <button
-          type="button"
-          onClick={() => setIndex((i) => Math.min(ACTIVE_PAGES.length - 1, i + 1))}
-          disabled={safeIndex === ACTIVE_PAGES.length - 1}
-        >
-          →
-        </button>
+      <nav className="disco-controles" aria-label="Pasar página">
+        <button type="button" onClick={() => irA(index - 1)} disabled={index === 0} aria-label="Anterior">‹</button>
+        <button type="button" onClick={cerrar} aria-label="Volver al disco">◉</button>
+        <span>{index + 1} / {PAGES.length}</span>
+        <button type="button" onClick={() => irA(index + 1)} disabled={index === PAGES.length - 1} aria-label="Siguiente">›</button>
       </nav>
-
-      <PageComponent key={current.id} {...current.props} />
-    </div>
+    </main>
   );
 }

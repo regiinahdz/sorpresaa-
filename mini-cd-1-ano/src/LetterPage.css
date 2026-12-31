@@ -159,37 +159,17 @@
 @keyframes letter-twinkle { 50% { opacity: 0.3; } }
 
 /* ===== Celular: tarjeta vertical y letra grande ===== */
-@media (max-width: 640px) {
-  .letter-stage { padding: 12px 10px; }
-  .letter-page { aspect-ratio: 100 / 168; }
 
-  .letter-doodles { bottom: auto; height: auto; aspect-ratio: 1; }
-
-  .letter-top { left: 4cqw; top: 6cqw; width: 26cqw; height: 26cqw; }
-  .letter-photo { left: 9cqw; top: 22cqw; width: 82cqw; height: 64cqw; }
-
-  .letter-copy {
-    left: 8cqw;
-    top: 95cqw;
-    width: 84cqw;
-    font-size: 5.6cqw;
-  }
-
-  .letter-stamp { left: 5cqw; bottom: 5cqw; width: 22cqw; height: 22cqw; }
-  .letter-snoopy { left: auto; right: 4cqw; width: 46cqw; height: 32cqw; }
-}
 
 /* ===== Ajuste para que la letra grande no choque con los stickers ===== */
-@media (min-width: 641px) {
+
   .letter-photo { top: 8%; height: 41%; }
   .letter-copy { top: 52%; font-size: 4.2cqw; line-height: 1.25; }
   .letter-snoopy { left: 60%; width: 31%; height: 21%; }
   .letter-stamp { width: 14%; height: 14%; }
-}
 
-@media (max-width: 640px) {
-  .letter-page { aspect-ratio: 100 / 182; }
-}
+
+
 
 /* Fondo cuadriculado (antes llegaba prestado de FinalLetterPage) */
 .letter-stage {
@@ -200,6 +180,5 @@
   background-size: 34px 34px;
 }
 
-@media (min-width: 641px) {
+
   .letter-copy { font-size: 3.8cqw; }
-}

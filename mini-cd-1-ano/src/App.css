@@ -1,184 +1,174 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+html, body { margin: 0; padding: 0; background: #2b1820; overscroll-behavior: none; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; min-height: 100dvh; display: block; }
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.disco-inicio,
+.disco-vista {
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  background: #2b1820;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+/* Pantalla del CD */
+.disco-inicio {
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  color: #f5eedd;
+  font-family: "Regiletra", "RegiletraNums", "Dancing Script", cursive;
+  font-size: 1.3rem;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+.disco-cd {
   position: relative;
+  width: min(78vw, 55dvh, 380px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+
+.disco-brillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#7c5ea2, #e8a9c4, #f5eedd, #a58bc3, #4500ad, #b79fd0, #d9c7ee, #532a6e, #7c5ea2);
+  animation: disco-girar 9s linear infinite;
+}
+
+.disco-centro {
+  position: absolute;
+  inset: 30%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 6px solid rgba(245, 238, 221, 0.7);
+  background: #532a6e;
+  color: #f5eedd;
+  font: 700 1.5rem "Calistoga", serif;
+}
+
+@keyframes disco-girar { to { transform: rotate(360deg); } }
+
+/* Libro: todas las hojas miden lo mismo */
+.disco-vista {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.disco-libro {
+  --lado: min(700px, 100vw - 24px, 100dvh - 80px - env(safe-area-inset-bottom, 0px));
+  position: relative;
+  flex: none;
+  width: var(--lado);
+  height: var(--lado);
+  perspective: 1800px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.disco-hoja {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #5b3d87;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+/* Quita el fondo exterior propio de cada página */
+.disco-hoja :is(.cover-stage, .love-stage, .letter-stage, .story-stage, .photo-stage, .cal-stage, .novios-stage, .collage-stage, .likes-stage, .song-stage, .tracks-stage, .p2-stage) {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-sizing: border-box;
+}
+
+/* Todas las páginas: el mismo cuadro */
+.disco-hoja :is(.cover-page, .love-page, .letter-page, .story-page, .photo-page, .cal-page, .novios-page, .collage-page, .likes-page, .song-page, .tracks-page, .p2-page) {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Efecto de pasar la hoja */
+.disco-hoja--abajo { z-index: 1; }
+.disco-hoja--sale { z-index: 2; animation: hoja-sale 0.7s ease-in forwards; }
+.disco-hoja--regresa { z-index: 2; animation: hoja-regresa 0.7s ease-out; }
+
+@keyframes hoja-sale {
+  to { transform: rotateY(-105deg); filter: brightness(0.6); }
+}
+
+@keyframes hoja-regresa {
+  from { transform: rotateY(-105deg); filter: brightness(0.6); }
+}
+
+.disco-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  color: #f5eedd;
+  font: 0.85rem sans-serif;
+}
+
+.disco-controles button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #532a6e;
+  color: #f5eedd;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.disco-controles button:disabled { opacity: 0.3; }
+
+/* Contraportada: la imagen completa, sin recortar */
+.back-cover {
+  display: grid;
+  place-items: center;
+}
+
+.disco-hoja .back-cover img {
   width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .disco-brillo, .disco-hoja { animation: none !important; }
+  .disco-hoja--sale { visibility: hidden; }
+}
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+/* Un solo fondo alrededor, aunque index.css diga otra cosa */
+:root { background: #2b1820; color-scheme: dark; }
+:root body { background: #2b1820; }
+:root #root { width: 100%; max-width: none; margin: 0; border: 0; }
+/* Celular acostado: botones al lado para que la hoja se vea más grande */
+@media (orientation: landscape) and (max-height: 500px) {
+  .disco-vista { flex-direction: row; gap: 14px; }
+  .disco-libro { --lado: min(100dvh - 16px, 100vw - 100px); }
+  .disco-controles { flex-direction: column; gap: 10px; padding: 0; }
 }

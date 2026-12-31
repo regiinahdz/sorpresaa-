@@ -322,7 +322,7 @@
 .why-reason {
   margin: 14px 0 18px;
   white-space: pre-line;
-  font-family: "Regiletra", sans-serif;
+  font-family: "Regiletra", "RegiletraNums", sans-serif;
   font-size: 1.2rem;
   line-height: 1.3;
 }
@@ -387,19 +387,3 @@
 @keyframes why-in { from { opacity: 0; scale: 0.9; } }
 
 /* ===== Celular ===== */
-@media (max-width: 640px) {
-  .tracks-stage { padding: 12px 10px; }
-  .tracks-page { aspect-ratio: auto; padding: 6% 5% 24%; }
-  .tracks-header { padding: 16cqw 0 0; transform: none; }
-  .tracks-title-top { font-size: 17cqw; }
-  .tracks-title-sub { font-size: 8cqw; }
-  .tracks-cats { top: 1%; width: 22cqw; }
-  .tracks-sun { width: 21cqw; bottom: 1%; }
-  .tracks-list { gap: 9cqw; padding: 8cqw 0 0; }
-  .tracks-row,
-  .tracks-row--right { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
-  .tracks-row--right .tracks-vinyl-wrap { order: 0; }
-  .tracks-row--right .tracks-info { order: 1; }
-  .tracks-vinyl-wrap { width: 82%; margin: 0 auto; }
-  .tracks-song-title { font-size: 10cqw; }
-}

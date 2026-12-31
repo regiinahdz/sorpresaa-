@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 440px;
   aspect-ratio: 1 / 1;
-  background: var(--lilac-light);
+  background: var(--purple-main);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 22px 48px rgba(var(--purple-dark-rgb), 0.42);
@@ -33,7 +33,7 @@
   place-items: center;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
-  color: var(--purple-dark);
+  color: var(--cream);
 }
 
 /* Sticker interactivo */
@@ -152,7 +152,7 @@
   aspect-ratio: 4 / 5;
   background:
     radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
-    var(--lilac-light);
+    var(--purple-main);
 }
 
 .photo-img,
@@ -188,7 +188,7 @@
   bottom: 7cqw;
   font-size: 7cqw;
   line-height: 1;
-  color: var(--purple-dark);
+  color: var(--pink-accent);
   pointer-events: none;
 }
 
@@ -202,6 +202,7 @@
 @keyframes photo-in { from { opacity: 0; scale: 0.94; } }
 @keyframes photo-bob { 50% { translate: 0 -2cqw; } }
 
-@media (max-width: 640px) {
-  .photo-stage { padding: 12px 10px; }
-}
+/* Ajuste al formato cuadrado */
+.photo-page { aspect-ratio: 1; }
+.photo-img, .photo-placeholder { height: 84cqw; }
+.photo-page::after { bottom: 3cqw; }
