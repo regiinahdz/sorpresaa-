@@ -144,3 +144,64 @@
   0%, 100% { transform: rotate(6deg) scale(1); }
   50% { transform: rotate(4deg) scale(1.08); }
 }
+
+/* ===== El plus: marco tipo polaroid (se ve bien en celular) ===== */
+.photo-page {
+  container-type: inline-size;
+  max-width: 700px;
+  aspect-ratio: 4 / 5;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
+    #f4c3d3;
+}
+
+.photo-img,
+.photo-placeholder {
+  position: absolute;
+  left: 4cqw;
+  top: 4cqw;
+  width: 92cqw;
+  height: 99cqw;
+  border: 1.5cqw solid #fffaf7;
+  box-sizing: border-box;
+  box-shadow: 0 2cqw 4cqw rgba(45, 7, 17, 0.25);
+}
+
+/* cinta */
+.photo-page::before {
+  content: "";
+  position: absolute;
+  top: 1cqw;
+  left: 36cqw;
+  width: 28cqw;
+  height: 6cqw;
+  background: rgba(233, 154, 176, 0.8);
+  rotate: -3deg;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photo-page::after {
+  content: "♡ ♥ ♡";
+  position: absolute;
+  left: 38cqw;
+  bottom: 7cqw;
+  font-size: 7cqw;
+  line-height: 1;
+  color: #a81f45;
+  pointer-events: none;
+}
+
+.photo-sticker-btn { right: 5%; bottom: 2%; }
+.photo-toast { font-size: 4cqw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-img { animation: photo-in 0.9s ease-out backwards; }
+  .photo-sticker-btn:not(.is-playing) { animation: photo-bob 2.6s ease-in-out infinite; }
+}
+@keyframes photo-in { from { opacity: 0; scale: 0.94; } }
+@keyframes photo-bob { 50% { translate: 0 -2cqw; } }
+
+@media (max-width: 640px) {
+  .photo-stage { padding: 12px 10px; }
+}

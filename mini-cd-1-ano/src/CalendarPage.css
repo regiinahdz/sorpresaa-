@@ -203,3 +203,100 @@
   line-height: 1;
   flex-shrink: 0;
 }
+
+/* ===== El plus: más grande, adornos y movimiento ===== */
+.cal-page {
+  container-type: inline-size;
+  max-width: 700px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
+    #f4c3d3;
+}
+
+/* corazones y destellos en el borde rosa */
+.cal-page::before,
+.cal-page::after {
+  position: absolute;
+  color: #a81f45;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cal-page::before {
+  content: "♡";
+  left: 2.5cqw;
+  top: 4cqw;
+  font-size: 6cqw;
+  text-shadow: 106cqw 30cqw currentColor, 1cqw 66cqw currentColor, 103cqw 105cqw currentColor;
+}
+
+.cal-page::after {
+  content: "✦";
+  right: 3cqw;
+  top: 4cqw;
+  font-size: 4.5cqw;
+  text-shadow: -108cqw 30cqw currentColor, 0 68cqw currentColor, -104cqw 106cqw currentColor;
+}
+
+.cal-card {
+  box-sizing: border-box;
+  outline: 0.35cqw dashed rgba(255, 232, 238, 0.55);
+  outline-offset: -2cqw;
+}
+
+.cal-washi {
+  height: 4cqw;
+  background: repeating-linear-gradient(45deg, #fbe0e8 0 2cqw, #e99ab0 2cqw 3cqw);
+  opacity: 0.85;
+}
+
+.cal-title { font-size: 14cqw; margin: 0 0 2.5cqw; }
+.cal-head { aspect-ratio: 1 / 0.65; font-size: 4cqw; }
+.cal-cell { aspect-ratio: 1 / 0.75; padding: 1cqw 1.2cqw; }
+.cal-num { font-size: 4.6cqw; }
+
+/* el día especial late */
+.cal-cell.is-highlight {
+  font: inherit;
+  background: rgba(255, 190, 208, 0.34);
+}
+
+.cal-cell.is-highlight::after { font-size: 5.5cqw; content: "♥"; color: #ffc3d4; }
+
+.cal-footer { min-height: 0; padding-top: 2cqw; }
+.cal-stamp,
+.cal-sticker { width: 15cqw; height: 15cqw; }
+.cal-note { font-size: 3.5cqw; line-height: 1.15; }
+.cal-popover-text { font-size: 4cqw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cal-cell.is-highlight::after { animation: cal-beat 1.3s ease-in-out infinite; }
+  .cal-stamp,
+  .cal-sticker { animation: cal-bob 3s ease-in-out infinite; }
+  .cal-sticker { animation-delay: -1.5s; }
+  .cal-popover { animation: cal-pop 0.3s ease-out; }
+}
+
+@keyframes cal-beat { 50% { scale: 1.35; } }
+@keyframes cal-bob { 50% { translate: 0 -1.3cqw; } }
+@keyframes cal-pop { from { opacity: 0; translate: 0 3cqw; } }
+
+/* ===== Celular: tarjeta vertical y letra grande ===== */
+@media (max-width: 640px) {
+  .cal-stage { padding: 12px 10px; }
+  .cal-page { aspect-ratio: 100 / 155; }
+
+  .cal-title { font-size: 19cqw; margin-bottom: 4cqw; }
+  .cal-head { font-size: 5cqw; }
+  .cal-cell { aspect-ratio: 1 / 1.25; }
+  .cal-num { font-size: 6cqw; }
+  .cal-cell.is-highlight::after { font-size: 7cqw; }
+
+  .cal-footer { flex-wrap: wrap; justify-content: space-around; }
+  .cal-note { order: -1; flex: 0 0 100%; font-size: 5.4cqw; }
+  .cal-stamp,
+  .cal-sticker { width: 23cqw; height: 23cqw; }
+
+  .cal-popover-text { font-size: 5.4cqw; }
+}

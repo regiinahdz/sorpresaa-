@@ -35,20 +35,28 @@ export default function NoviosPage({
   flowersSticker = "ranitas.png",
   duoSticker = "corazonflores.png",
   title = "Novios lindos",
-  text = "25 de diciembre del 2025. Después de tanto insistirme que fuera tu novia (obvio no, JAJAJA), por fin te dije que sí, muajaja. Me acuerdo clarito de lo nerviosa que estaba porque me ibas a presentar a tus papás y yo te veía súper nervioso, pero jamás imaginé que era porque me ibas a pedir ahí mismo. Luego me diste mis primeras flores y, te lo juro, no pude pedir algo mejor, ya me sentía parte de tu vida, y que me lo demostraras así se sintió muy muy bonito. Cuando regrese a casa ese dia fui la persona más feliz del mundo. Te amo, gracias por ese día.",
+  subtitle = "(al fin)",
+  text = "25 de diciembre del 2025. Después de tanto insistirme que fuera tu novia (obvio no, JAJAJA), por fin te dije que sí, muajaja.\n\nMe acuerdo clarito de lo nerviosa que estaba porque me ibas a presentar a tus papás y yo te veía súper nervioso, pero jamás imaginé que era porque me ibas a pedir ahí mismo.\n\nLuego me diste mis primeras flores y, te lo juro, no pude haber pedido algo mejor, ya me sentía parte de tu vida, y que me lo demostraras así se sintió muy muy bonito. Cuando regresé a casa ese día fui la persona más feliz del mundo. Te amo, gracias por ese día.",
 }) {
   return (
     <div className="novios-stage">
       <section className="novios-page">
         <header className="novios-top">
           <Slot src={stamp} label="Sello" className="novios-stamp" />
-          <h2 className="novios-title">{title}</h2>
+          <h2 className="novios-title">
+            {title}
+            <span className="novios-alfin">{subtitle}</span>
+          </h2>
         </header>
 
         <div className="novios-body">
           <div className="novios-copy-col">
             <span className="novios-doodle novios-doodle--hearts">♡♥</span>
-            <p className="novios-copy">{formatWithNumFont(text)}</p>
+            <div className="novios-copy">
+              {text.split("\n\n").map((parrafo, i) => (
+                <p key={i}>{formatWithNumFont(parrafo)}</p>
+              ))}
+            </div>
             <span className="novios-doodle novios-doodle--star">✦</span>
           </div>
 

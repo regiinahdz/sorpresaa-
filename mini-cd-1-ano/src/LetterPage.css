@@ -114,3 +114,92 @@
   font-size: 2.2cqw;
   font-weight: 600;
 }
+
+/* ===== El plus ===== */
+.letter-page {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
+    #760f2e;
+}
+
+/* costura alrededor */
+.letter-page::before {
+  content: "";
+  position: absolute;
+  inset: 2.4cqw;
+  border: 0.3cqw dashed rgba(233, 169, 186, 0.55);
+  border-radius: 2cqw;
+  pointer-events: none;
+}
+
+/* la letra escala con la tarjeta */
+.letter-copy {
+  font-size: 4.8cqw;
+  text-align: center;
+}
+
+.letter-photo { rotate: -1.5deg; transition: scale 0.25s, rotate 0.25s; }
+.letter-photo:hover,
+.letter-photo:active { rotate: 0deg; scale: 1.05; z-index: 4; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-photo { animation: letter-in 0.8s ease-out backwards; }
+  .letter-copy { animation: letter-in 1s 0.5s ease-out backwards; }
+  .letter-top,
+  .letter-snoopy,
+  .letter-stamp { animation: letter-bob 3s ease-in-out infinite; }
+  .letter-snoopy { animation-delay: -1s; }
+  .letter-stamp { animation-delay: -2s; }
+  .letter-doodles path { animation: letter-twinkle 2.4s ease-in-out infinite; }
+  .letter-doodles path:nth-child(even) { animation-delay: -1.2s; }
+}
+
+@keyframes letter-in { from { opacity: 0; translate: 0 4cqw; } }
+@keyframes letter-bob { 50% { translate: 0 -1.3cqw; } }
+@keyframes letter-twinkle { 50% { opacity: 0.3; } }
+
+/* ===== Celular: tarjeta vertical y letra grande ===== */
+@media (max-width: 640px) {
+  .letter-stage { padding: 12px 10px; }
+  .letter-page { aspect-ratio: 100 / 168; }
+
+  .letter-doodles { bottom: auto; height: auto; aspect-ratio: 1; }
+
+  .letter-top { left: 4cqw; top: 6cqw; width: 26cqw; height: 26cqw; }
+  .letter-photo { left: 9cqw; top: 22cqw; width: 82cqw; height: 64cqw; }
+
+  .letter-copy {
+    left: 8cqw;
+    top: 95cqw;
+    width: 84cqw;
+    font-size: 5.6cqw;
+  }
+
+  .letter-stamp { left: 5cqw; bottom: 5cqw; width: 22cqw; height: 22cqw; }
+  .letter-snoopy { left: auto; right: 4cqw; width: 46cqw; height: 32cqw; }
+}
+
+/* ===== Ajuste para que la letra grande no choque con los stickers ===== */
+@media (min-width: 641px) {
+  .letter-photo { top: 8%; height: 41%; }
+  .letter-copy { top: 52%; font-size: 4.2cqw; line-height: 1.25; }
+  .letter-snoopy { left: 60%; width: 31%; height: 21%; }
+  .letter-stamp { width: 14%; height: 14%; }
+}
+
+@media (max-width: 640px) {
+  .letter-page { aspect-ratio: 100 / 182; }
+}
+
+/* Fondo cuadriculado (antes llegaba prestado de FinalLetterPage) */
+.letter-stage {
+  background-color: #f7f6f5;
+  background-image:
+    linear-gradient(#dddada 1px, transparent 1px),
+    linear-gradient(90deg, #dddada 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+@media (min-width: 641px) {
+  .letter-copy { font-size: 3.8cqw; }
+}

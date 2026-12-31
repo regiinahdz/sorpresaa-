@@ -427,3 +427,56 @@
   color: #8e142f;
   font-size: clamp(0.8rem, 2.5vw, 1.1rem);
 }
+
+/* ===== El plus ===== */
+.p2-page {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 26px 26px,
+    #f4c3d3;
+}
+.p2-disc { transform: none; translate: 0 -50%; transition: translate 0.4s; }
+.p2-row:hover .p2-disc { translate: 10% -50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .song-open-hint { animation: p2-beat 1.4s ease-in-out infinite; }
+  .p2-star { animation: p2-twinkle 2.4s ease-in-out infinite; }
+  .p2-star--2 { animation-delay: -1.2s; }
+  .why-card { animation: p2-why-in 0.3s ease-out; }
+}
+@keyframes p2-beat { 50% { scale: 1.25; } }
+@keyframes p2-twinkle { 50% { opacity: 0.35; } }
+@keyframes p2-why-in { from { opacity: 0; scale: 0.9; } }
+
+/* ===== Celular ===== */
+@media (max-width: 640px) {
+  .p2-stage { padding: 12px 10px; }
+  .p2-page {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9cqw;
+    padding: 20% 0 18%;
+  }
+  .p2-page .p2-row { display: flex; flex-direction: column; align-items: center; height: auto; }
+  .p2-page .p2-row .p2-vinyl-wrap {
+    position: relative;
+    order: 0;
+    top: auto;
+    left: -10cqw;
+    width: 60cqw;
+    height: 60cqw;
+    transform: none;
+  }
+  .p2-page .p2-row .p2-info {
+    position: static;
+    order: 1;
+    width: 90%;
+    padding: 3cqw 0 0;
+    transform: none;
+  }
+  .p2-page .p2-song-title { font-size: 10cqw; }
+  .p2-disco-ball { top: 1%; width: 17cqw; }
+  .p2-mini-cd { top: auto; bottom: 1%; width: 17cqw; }
+  .p2-star--1 { bottom: 1%; right: 22%; }
+  .p2-star--2 { bottom: 3%; right: 5%; }
+}

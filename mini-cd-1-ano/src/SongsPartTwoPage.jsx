@@ -202,8 +202,8 @@ function VinylRow({ song, onOpen }) {
 
 export default function SongsPartTwoPage({
   songs = DEFAULT_SONGS_TWO,
-  discoBallSticker = "",
-  miniCdSticker = "",
+  discoBallSticker = "bola.png",
+  miniCdSticker = "chistoso.png",
   starSticker = "",
 }) {
   const { openSong, modal } = useSongModal();

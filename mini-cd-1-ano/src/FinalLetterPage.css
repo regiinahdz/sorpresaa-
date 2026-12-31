@@ -1,4 +1,4 @@
-.letter-stage {
+.letter-stage:has(.letter-col) {
   min-height: 100dvh;
   width: 100%;
   display: flex;
@@ -13,7 +13,7 @@
   background-size: 34px 34px;
 }
 
-.letter-page {
+.letter-stage:has(.letter-col) .letter-page {
   container-type: inline-size;
   position: relative;
   width: 100%;
@@ -23,20 +23,20 @@
   color: #fff6f8;
   padding: 5.5% 5.8%;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 4.5cqw;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5cqw;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(45, 7, 17, 0.35);
   box-sizing: border-box;
 }
 
-.letter-page *,
-.letter-page *::before,
-.letter-page *::after {
+.letter-stage:has(.letter-col) .letter-page *,
+.letter-stage:has(.letter-col) .letter-page *::before,
+.letter-stage:has(.letter-col) .letter-page *::after {
   box-sizing: border-box;
 }
 
-.letter-frame-svg {
+.letter-stage:has(.letter-col) .letter-frame-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -45,7 +45,7 @@
   z-index: 1;
 }
 
-.letter-col {
+.letter-stage:has(.letter-col) .letter-col {
   position: relative;
   z-index: 2;
   display: flex;
@@ -54,24 +54,24 @@
   min-width: 0;
 }
 
-.letter-col--left {
+.letter-stage:has(.letter-col) .letter-col--left {
   gap: 1.1cqw;
   overflow: hidden;
 }
 
-.letter-col--right {
+.letter-stage:has(.letter-col) .letter-col--right {
   gap: 1.1cqw;
   overflow: hidden;
 }
 
 /* Nombre con la cursiva actual (Imperial Script) */
-.letter-header {
+.letter-stage:has(.letter-col) .letter-header {
   position: relative;
   padding-top: 0;
   text-align: center;
 }
 
-.letter-recipient {
+.letter-stage:has(.letter-col) .letter-recipient {
   margin: 0;
   font-family: "Imperial Script", cursive;
   font-weight: 400;
@@ -82,7 +82,7 @@
   text-shadow: 0 0.5cqw 1.4cqw rgba(36, 4, 12, 0.32);
 }
 
-.letter-flourish {
+.letter-stage:has(.letter-col) .letter-flourish {
   display: block;
   width: 84%;
   margin: -2.4cqw auto 0;
@@ -90,7 +90,7 @@
 }
 
 /* Sobre central izquierdo (un poco más compacto para dar espacio al texto) */
-.letter-envelope-wrap {
+.letter-stage:has(.letter-col) .letter-envelope-wrap {
   position: relative;
   width: 56%;
   margin: -0.4cqw auto 0.2cqw;
@@ -98,27 +98,27 @@
   place-items: center;
 }
 
-.letter-envelope-svg,
-.letter-envelope-img {
+.letter-stage:has(.letter-col) .letter-envelope-svg,
+.letter-stage:has(.letter-col) .letter-envelope-img {
   width: 100%;
   height: auto;
   display: block;
   filter: drop-shadow(0 1cqw 1.8cqw rgba(32, 4, 10, 0.34));
 }
 
-.letter-spark {
+.letter-stage:has(.letter-col) .letter-spark {
   position: absolute;
   color: #ffd8e3;
   pointer-events: none;
 }
 
-.letter-spark--1 { left: -16%; bottom: 14%; font-size: 3cqw; }
-.letter-spark--2 { left: -6%; bottom: 2%; font-size: 2.3cqw; }
-.letter-spark--3 { right: -14%; bottom: 12%; font-size: 3.2cqw; }
-.letter-spark--4 { right: -22%; bottom: 4%; font-size: 2.1cqw; }
+.letter-stage:has(.letter-col) .letter-spark--1 { left: -16%; bottom: 14%; font-size: 3cqw; }
+.letter-stage:has(.letter-col) .letter-spark--2 { left: -6%; bottom: 2%; font-size: 2.3cqw; }
+.letter-stage:has(.letter-col) .letter-spark--3 { right: -14%; bottom: 12%; font-size: 3.2cqw; }
+.letter-stage:has(.letter-col) .letter-spark--4 { right: -22%; bottom: 4%; font-size: 2.1cqw; }
 
 /* Foto derecha superior más compacta para liberar espacio */
-.letter-photo-card {
+.letter-stage:has(.letter-col) .letter-photo-card {
   position: relative;
   width: 72%;
   aspect-ratio: 1 / 0.96;
@@ -128,21 +128,21 @@
   box-shadow: 0 1.2cqw 2.4cqw rgba(32, 4, 10, 0.34);
 }
 
-.letter-photo-frame {
+.letter-stage:has(.letter-col) .letter-photo-frame {
   width: 100%;
   height: 100%;
   overflow: hidden;
   background: rgba(138, 17, 44, 0.14);
 }
 
-.letter-photo-img {
+.letter-stage:has(.letter-col) .letter-photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.letter-corner {
+.letter-stage:has(.letter-col) .letter-corner {
   position: absolute;
   width: 4.4cqw;
   height: 4.4cqw;
@@ -151,50 +151,50 @@
   box-shadow: 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.22);
 }
 
-.letter-corner--tl {
+.letter-stage:has(.letter-col) .letter-corner--tl {
   top: -0.6cqw;
   left: -0.6cqw;
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
-.letter-corner--tr {
+.letter-stage:has(.letter-col) .letter-corner--tr {
   top: -0.6cqw;
   right: -0.6cqw;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
-.letter-corner--bl {
+.letter-stage:has(.letter-col) .letter-corner--bl {
   bottom: -0.6cqw;
   left: -0.6cqw;
   clip-path: polygon(0 0, 0 100%, 100% 100%);
 }
 
-.letter-corner--br {
+.letter-stage:has(.letter-col) .letter-corner--br {
   bottom: -0.6cqw;
   right: -0.6cqw;
   clip-path: polygon(100% 0, 0 100%, 100% 100%);
 }
 
 /* Texto de la carta en Regiletra mucho más grande */
-.letter-body {
+.letter-stage:has(.letter-col) .letter-body {
   display: flex;
   flex-direction: column;
-  gap: 1.25cqw;
+  gap: 1cqw;
   overflow: hidden;
 }
 
-.letter-paragraph {
+.letter-stage:has(.letter-col) .letter-paragraph {
   margin: 0;
-  font-family: "Regiletra", sans-serif;
+  font-family: "Regiletra", "RegiletraNums", sans-serif;
   font-weight: 400;
-  font-size: 3.15cqw;
-  line-height: 1.18;
-  letter-spacing: 0.01em;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.001em;
   color: #fff5f7;
-  text-align: left;
+  text-align: center;
 }
 
-.letter-placeholder {
+.letter-stage:has(.letter-col) .letter-placeholder {
   width: 100%;
   height: 100%;
   display: grid;
@@ -205,9 +205,16 @@
   color: #6b1328;
 }
 
+@media (min-width: 641px) {
+  .letter-stage:has(.letter-col) .letter-body {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
 /* En celular: 1 sola columna y letra grande real (px) para que no tenga que hacer zoom */
 @media (max-width: 640px) {
-  .letter-page {
+  .letter-stage:has(.letter-col) .letter-page {
     aspect-ratio: auto;
     grid-template-columns: 1fr;
     padding: 36px 26px;
@@ -215,21 +222,21 @@
     overflow: visible;
   }
 
-  .letter-recipient {
+  .letter-stage:has(.letter-col) .letter-recipient {
     font-size: 62px;
   }
 
-  .letter-flourish {
+  .letter-stage:has(.letter-col) .letter-flourish {
     width: 78%;
     margin: -10px auto 0;
   }
 
-  .letter-envelope-wrap {
+  .letter-stage:has(.letter-col) .letter-envelope-wrap {
     width: 150px;
     margin: 4px auto;
   }
 
-.letter-photo-card {
+.letter-stage:has(.letter-col) .letter-photo-card {
   position: relative;
   width: 96%;
   aspect-ratio: 1 / 1.06;
@@ -240,7 +247,7 @@
   flex-shrink: 0;
 }
 
-.letter-corner {
+.letter-stage:has(.letter-col) .letter-corner {
   position: absolute;
   width: 5.6cqw;
   height: 5.6cqw;
@@ -249,16 +256,55 @@
   box-shadow: 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.22);
 }
 
-  .letter-body {
+  .letter-stage:has(.letter-col) .letter-body {
     gap: 12px;
   }
 
-  .letter-paragraph {
+  .letter-stage:has(.letter-col) .letter-paragraph {
     font-size: 18px;
     line-height: 1.28;
   }
 
-  .letter-frame-svg {
+  .letter-stage:has(.letter-col) .letter-frame-svg {
     display: none;
   }
 }
+
+/* ===== El plus =====
+   :has(> .letter-col) evita que se mezcle con los estilos de LetterPage */
+.letter-stage:has(.letter-col) .letter-page:has(> .letter-col) {
+  aspect-ratio: 1 / 1;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
+    #8a112c;
+}
+.letter-stage:has(.letter-col) .letter-page:has(> .letter-col)::before { content: none; }
+
+.letter-stage:has(.letter-col) .letter-photo-card { rotate: 2deg; transition: rotate 0.25s, scale 0.25s; }
+.letter-stage:has(.letter-col) .letter-photo-card:hover,
+.letter-stage:has(.letter-col) .letter-photo-card:active { rotate: 0deg; scale: 1.08; z-index: 5; }
+
+@media (min-width: 641px) {
+  .letter-stage:has(.letter-col) .letter-paragraph { font-size: min(22px, 3.4cqw); }
+}
+
+@media (max-width: 640px) {
+  .letter-stage:has(.letter-col) .letter-page:has(> .letter-col) { aspect-ratio: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-stage:has(.letter-col) .letter-envelope-svg,
+  .letter-stage:has(.letter-col) .letter-envelope-img { animation: final-bob 3s ease-in-out infinite; }
+  .letter-stage:has(.letter-col) .letter-spark { animation: final-twinkle 2.2s ease-in-out infinite; }
+  .letter-stage:has(.letter-col) .letter-spark--2,
+  .letter-stage:has(.letter-col) .letter-spark--4 { animation-delay: -1.1s; }
+  .letter-stage:has(.letter-col) .letter-paragraph { animation: final-in 0.9s ease-out backwards; }
+  .letter-stage:has(.letter-col) .letter-paragraph:nth-child(2) { animation-delay: 0.3s; }
+  .letter-stage:has(.letter-col) .letter-paragraph:nth-child(3) { animation-delay: 0.6s; }
+  .letter-stage:has(.letter-col) .letter-paragraph:nth-child(4) { animation-delay: 0.9s; }
+}
+@keyframes final-bob { 50% { translate: 0 -6px; } }
+@keyframes final-twinkle { 50% { opacity: 0.2; } }
+@keyframes final-in { from { opacity: 0; translate: 0 10px; } }
+
+.letter-stage:has(.letter-col) .letter-page { border-radius: 14px; }

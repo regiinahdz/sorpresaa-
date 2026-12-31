@@ -363,3 +363,43 @@
   color: #8e142f;
   font-size: clamp(0.8rem, 2.5vw, 1.1rem);
 }
+
+/* ===== El plus ===== */
+.tracks-page {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
+    #8e142f;
+}
+.tracks-song-title { font-size: 5.6cqw; }
+.tracks-disc { transition: translate 0.4s; }
+.tracks-row:hover .tracks-disc { translate: 10% 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .song-open-hint { animation: hint-beat 1.4s ease-in-out infinite; }
+  .tracks-star,
+  .tracks-spark { animation: tracks-twinkle 2.4s ease-in-out infinite; }
+  .tracks-star--r1,
+  .tracks-spark--tl2 { animation-delay: -1.2s; }
+  .why-card { animation: why-in 0.3s ease-out; }
+}
+@keyframes hint-beat { 50% { scale: 1.25; } }
+@keyframes tracks-twinkle { 50% { opacity: 0.35; } }
+@keyframes why-in { from { opacity: 0; scale: 0.9; } }
+
+/* ===== Celular ===== */
+@media (max-width: 640px) {
+  .tracks-stage { padding: 12px 10px; }
+  .tracks-page { aspect-ratio: auto; padding: 6% 5% 24%; }
+  .tracks-header { padding: 16cqw 0 0; transform: none; }
+  .tracks-title-top { font-size: 17cqw; }
+  .tracks-title-sub { font-size: 8cqw; }
+  .tracks-cats { top: 1%; width: 22cqw; }
+  .tracks-sun { width: 21cqw; bottom: 1%; }
+  .tracks-list { gap: 9cqw; padding: 8cqw 0 0; }
+  .tracks-row,
+  .tracks-row--right { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
+  .tracks-row--right .tracks-vinyl-wrap { order: 0; }
+  .tracks-row--right .tracks-info { order: 1; }
+  .tracks-vinyl-wrap { width: 82%; margin: 0 auto; }
+  .tracks-song-title { font-size: 10cqw; }
+}

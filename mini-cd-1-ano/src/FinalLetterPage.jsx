@@ -4,20 +4,21 @@ import "./FinalLetterPage.css";
 const BASE = import.meta.env.BASE_URL;
 
 const DEFAULT_LEFT = [
-  "Para finalizar con este detallito te quiero escribir una carta y pues ahí va.",
-  "Primero te quiero decir gracias por todo lo que has hecho y haces por mí, de verdad nunca nadie me había demostrado lo que es querer a una persona románticamente y tú siempre me lo demuestras, aunque sea lo mínimo, para mí es lo máximo.",
-  "Quiero que sepas que eres la persona que más quiero en este mundo y que siempre lo haré pase lo que pase, eres el amor de mi vida, me has dado tanto en tan poco y eso significa mucho para mí.",
+  "Para finalizar con este detallito te quiero escribir una carta, y pues ahí va.",
+  "Primero te quiero dar las gracias por todo lo que has hecho y haces por mí. De verdad, nunca nadie me había demostrado tanto amor románticamente y tú siempre lo haces; me haces sentir tan amada, escuchada y feliz.",
+  "Quiero que sepas que eres la persona que más amo (top 1 persona que amo en el mundo) y que siempre lo serás, pase lo que pase. Eres el amor de mi vida; me has dado tanto en tan poco tiempo y eso significa muchísimo para mí.",
 ];
 
 const DEFAULT_RIGHT = [
-  "La verdad nunca pensé que yo fuera una persona que merecía ser amada de esta forma, siempre me sentí insegura de muchas cosas, mi cuerpo o mi forma de ser y tú me has hecho sentir tan segura y tan feliz que no sé cómo agradecértelo.",
-  "A veces me da miedo lastimarte o ser intensa contigo y con eso llegarte a perder porque sé por lo que has pasado y lo que menos quiero es ser otra más que te lastime. Hay veces que me llego a comparar con las exs, siento que si no me quisieras, ya no estaríamos juntos.",
-  "Estos momentos son difíciles y me duele mucho no estar cerca de ti y me duele más que me sienta mal sin mi familia y la gente que quiero aquí. Por eso te pido por estos últimos días, tú sabes cómo funciono y que sobre pienso la mínima cosa y pienso en los peores escenarios, por eso te pido perdón y te agradezco que me escuches y me tengas paciencia.",
+  "",
+  "Ya un pequeño año juntos, pero esto no es nada en comparación con todo lo que vamos a durar; quiero que sepas que siempre estaré aquí para ti, apoyándote y amándote.",
+  "Me siento muy afortunada de tenerte y de que seas parte de mi vida, porque eres el novio más lindo y atento del mundo mundial.",
+  "Espero que disfrutes mucho este regalo y te haya divertido un poquitín. Lo hice con muchísimo cariño y, evidentemente, pensando en nosotros.",
 ];
 
 export default function LetterPage({
   recipient = "Romeo:",
-  photo = "",
+  photo = "foto17.jpeg",
   envelopeSticker = "",
   leftParagraphs = DEFAULT_LEFT,
   rightParagraphs = DEFAULT_RIGHT,

@@ -168,3 +168,83 @@
   font-weight: 700;
   color: rgba(255, 246, 248, 0.9);
 }
+
+/* ===== El plus ===== */
+.likes-page {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.07) 18%, transparent 20%) 0 0 / 26px 26px,
+    #781731;
+}
+.likes-polaroid { z-index: 2; transition: scale 0.25s, rotate 0.25s; }
+.likes-polaroid:hover,
+.likes-polaroid:active { scale: 1.12; rotate: 5deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .likes-reason { animation: likes-in 0.7s ease-out backwards; }
+  .likes-reason--lb { animation-delay: 0.2s; }
+  .likes-reason--bl { animation-delay: 0.4s; }
+  .likes-reason--bc { animation-delay: 0.6s; }
+  .likes-reason--br { animation-delay: 0.8s; }
+  .likes-reason--rm { animation-delay: 1s; }
+  .likes-reason--rt { animation-delay: 1.2s; }
+  .likes-snoopy { animation: likes-bob 3s ease-in-out infinite; }
+  .likes-stroke path:nth-child(n + 19) { animation: likes-twinkle 2.4s ease-in-out infinite; }
+  .likes-stroke path:nth-child(even) { animation-delay: -1.2s; }
+}
+@keyframes likes-in { from { opacity: 0; } }
+@keyframes likes-bob { 50% { translate: 0 -1.3cqw; } }
+@keyframes likes-twinkle { 50% { opacity: 0.3; } }
+
+@media (max-width: 640px) {
+  .likes-stage { padding: 12px 8px; }
+  .likes-reason { font-size: 3.4cqw; }
+}
+
+/* ===== Celular: todo en vertical, con letra grande ===== */
+@media (max-width: 640px) {
+  .likes-page {
+    aspect-ratio: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    padding: 6% 4%;
+    box-sizing: border-box;
+  }
+
+  .likes-title { width: 100%; padding-top: 19cqw; text-align: center; }
+  .likes-page .likes-title-top,
+  .likes-page .likes-title-sub {
+    position: static;
+    display: block;
+    transform: none;
+  }
+  .likes-page .likes-title-top { font-size: 20cqw; }
+  .likes-page .likes-title-sub { font-size: 9cqw; }
+
+  .likes-snoopy { left: auto; right: 4%; top: 2%; width: 22cqw; height: 22cqw; }
+  .likes-doodles { display: none; } /* las flechas solo van en pantalla grande */
+
+  .likes-polaroid {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 70cqw;
+    margin: 6cqw 15cqw;
+  }
+
+  .likes-page .likes-reason {
+    position: static;
+    transform: none;
+    width: 50%;
+    box-sizing: border-box;
+    padding: 3cqw 1.5cqw;
+    font-size: 5cqw;
+  }
+  .likes-page .likes-reason--bc { width: 100%; }
+  .likes-reason::before {
+    content: "♡";
+    display: block;
+    color: #e7a3b8;
+  }
+}

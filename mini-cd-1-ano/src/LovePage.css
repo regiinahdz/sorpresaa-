@@ -96,3 +96,86 @@
 .love-meaning-line {
   margin: 0;
 }
+
+/* ===== Diseño "hoja de diccionario" ===== */
+.love-page {
+  container-type: inline-size;
+  max-width: 700px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.09) 18%, transparent 20%) 0 0 / 26px 26px,
+    #8e142f;
+}
+
+.love-page::before {
+  content: "";
+  position: absolute;
+  inset: 2.4cqw;
+  border: 0.3cqw dashed rgba(244, 195, 211, 0.6);
+  border-radius: 2cqw;
+  pointer-events: none;
+}
+
+/* la hoja */
+.love-def {
+  top: 27%;
+  bottom: 25%;
+  left: 8%;
+  right: 8%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3cqw 6cqw;
+  color: #6b1328;
+  background:
+    repeating-linear-gradient(transparent 0 5.6cqw, rgba(142, 20, 47, 0.08) 5.6cqw 5.9cqw),
+    #fff8f1;
+  box-shadow: 0 2cqw 4cqw rgba(40, 4, 14, 0.4);
+  rotate: -1.5deg;
+}
+
+/* cintas */
+.love-def::before,
+.love-def::after {
+  content: "";
+  position: absolute;
+  width: 17cqw;
+  height: 4.4cqw;
+  background: rgba(244, 170, 192, 0.85);
+}
+.love-def::before { top: -2cqw; left: -5cqw; rotate: -35deg; }
+.love-def::after { bottom: -2cqw; right: -5cqw; rotate: -35deg; }
+
+.love-def .love-title {
+  margin: 0;
+  font-size: 12cqw;
+  font-style: italic;
+  color: #8e142f;
+}
+.love-ipa { font-size: 3.8cqw; }
+.love-rule { margin: 2cqw 0 2.5cqw; }
+.love-meaning { font-size: 4.6cqw; gap: 1.5cqw; }
+
+.love-placeholder { font-size: 2.6cqw; }
+.love-slot { z-index: 3; transition: scale 0.25s; }
+.love-slot:hover,
+.love-slot:active { scale: 1.1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .love-slot { animation: love-bob 3.2s ease-in-out infinite; }
+  .love-slot:nth-of-type(even) { animation-delay: -1.6s; }
+  .love-def { animation: love-in 0.9s ease-out backwards; }
+}
+@keyframes love-bob { 50% { translate: 0 -1.3cqw; } }
+@keyframes love-in { from { opacity: 0; translate: 0 3cqw; } }
+
+/* ===== Celular ===== */
+@media (max-width: 640px) {
+  .love-stage { padding: 12px 10px; }
+  .love-page { aspect-ratio: 100 / 155; }
+  .love-def { top: 25%; bottom: 23%; left: 6%; right: 6%; padding: 5cqw 7cqw; }
+  .love-def .love-title { font-size: 18cqw; }
+  .love-ipa { font-size: 5cqw; }
+  .love-meaning { font-size: 6.2cqw; gap: 3cqw; }
+}
