@@ -27,7 +27,7 @@
   position: absolute;
   top: 9%;
   left: 7.5%;
-  width: 51%;
+  width: 53%;
   z-index: 3;
 }
 
@@ -46,10 +46,10 @@
 
 .story-copy-top {
   font-family: "Regiletra", "Dancing Script", cursive;
-  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
-  line-height: 1;
-  letter-spacing: -0.8px;
-  word-spacing: -1.8px;
+  font-size: clamp(0.82rem, 3.2vw, 0.92rem);
+  line-height: 1.08;
+  letter-spacing: -0.4px;
+  word-spacing: -1px;
   color: #2b1a1c;
   text-align: left;
   margin: 0;
@@ -133,9 +133,9 @@
 /* Sticker: pegado a la esquina inferior derecha de Foto 3 */
 .story-sticker {
   position: absolute;
-  left: 34%;
-  bottom: 4%;
-  width: 12%;
+  left: 26%;
+  bottom:2%;
+  width: 20%;
   aspect-ratio: 1 / 1;
   transform: rotate(4deg);
   z-index: 5;
@@ -172,8 +172,8 @@
 .story-block-bottom {
   position: absolute;
   top: 59%;
-  right: 7%;
-  width: 49%;
+  right: 5.5%;
+  width: 52%;
   z-index: 3;
 }
 
@@ -191,11 +191,11 @@
 
 .story-copy-bottom {
   font-family: "Regiletra", "Dancing Script", cursive;
-  font-size: clamp(0.95rem, 3.8vw, 1.12rem);
-  line-height: 1;
-  letter-spacing: -0.8px;
-  word-spacing: -1.8px;
+  font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+  line-height: 1.1;
+  letter-spacing: -0.4px;
+  word-spacing: -0.8px;
   color: #2b1a1c;
-  text-align: right;
+  text-align: center;
   margin: 0;
 }

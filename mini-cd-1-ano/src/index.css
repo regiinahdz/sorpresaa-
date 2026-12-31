@@ -18,6 +18,8 @@
 
 .regiletra-num {
   font-family: "RegiletraNums", "Regiletra", sans-serif;
+  font-size: 0.96em;
+  line-height: 1;
 }
 
 :root {

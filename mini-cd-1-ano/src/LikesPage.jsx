@@ -2,6 +2,23 @@ import "./LikesPage.css";
 
 const BASE = import.meta.env.BASE_URL;
 
+/* ✏️ PERSONALIZA AQUÍ
+   Imágenes: guárdalas en public/ y escribe solo el nombre, ej. "foto.jpg"
+   Textos: \n hace un salto de línea (es opcional) */
+const CONTENIDO = {
+  titleTop: "Cosas que",
+  titleSub: "me gustan de ti",
+  snoopy: "locos.png",
+  photo: "jorgehot.jpeg",
+  leftTop: "La forma en la\nque siempre me\nhaces reír y\nsentirme feliz",
+  leftBottom: "Tus besos,\ntus abrazos\ny como siempre\n me  estas cuidando",
+  rightTop: "Que eres tan igual\ny tan diferente a mí.\nCada día aprendo \nalgo nuevo de ti o\n gracias a ti.",
+  rightMid: "Me encanta\ntodo lo que me\nrecuerda a ti",
+  bottomLeft: "La manera\nen la que te\npreocupas\npor mí",
+  bottomCenter: "Amo tu manera de\namar a tus seres\nqueridos y a la\ngente que quieres",
+  bottomRight: "Tus ojitos, tu\ncarita, tu pelo, tu\nboca, tus pestañas y\nbasicamente todo\nde ti",
+};
+
 function formatNums(text) {
   return text.split(/(\d+|[()])/g).map((part, i) => {
     if (!part) return null;
@@ -77,17 +94,11 @@ function Doodles() {
   );
 }
 
-export default function LikesPage({
-  snoopy = "",
-  photo = "",
-  leftTop = "La forma en la\nque siempre me\nhaces reír y\nsentirme mejor",
-  leftBottom = "Tus besos,\ntus abrazos\ny como me\ncuidas",
-  rightTop = "Que aceptas\na mi familia y\nlos quieres\nhasta más que\nmis propios\nprimos",
-  rightMid = "La manera\nen la que\nafrontas los\nproblemas",
-  bottomLeft = "La manera\nen la que te\npreocupas\npor mí",
-  bottomCenter = "Amo tu manera de\namar a tus seres\nqueridos y a la\ngente que quieres",
-  bottomRight = "Tus ojitos, tu\ncarita, tu pelo,\ntu bigote, tu\nbarba y todo\nde ti",
-}) {
+export default function LikesPage(props) {
+  const {
+    titleTop, titleSub, snoopy, photo, leftTop, leftBottom, rightTop, rightMid, bottomLeft, bottomCenter, bottomRight,
+  } = { ...CONTENIDO, ...props };
+
   const reasons = {
     lt: leftTop, lb: leftBottom, bl: bottomLeft, bc: bottomCenter,
     br: bottomRight, rm: rightMid, rt: rightTop,
@@ -97,8 +108,8 @@ export default function LikesPage({
     <div className="likes-stage">
       <section className="likes-page">
         <h2 className="likes-title">
-          <span className="likes-title-top">Cosas que</span>{" "}
-          <span className="likes-title-sub">me gustan de ti</span>
+          <span className="likes-title-top">{titleTop}</span>{" "}
+          <span className="likes-title-sub">{titleSub}</span>
         </h2>
 
         <Slot src={snoopy} label="Snoopy" className="likes-snoopy" />

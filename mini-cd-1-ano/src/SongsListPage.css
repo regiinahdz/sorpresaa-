@@ -93,7 +93,7 @@
 /* Stickers */
 .tracks-cats {
   position: absolute;
-  top: 16%;
+  top: 10%;
   right: 4.5%;
   width: 18.5%;
   aspect-ratio: 1 / 1.1;
@@ -255,4 +255,111 @@
   font-size: 2.6cqw;
   font-weight: 700;
   color: #fff6f8;
+}
+
+/* ===== Tarjeta "por qué me recuerda a ti" ===== */
+.why-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgba(30, 8, 16, 0.75);
+}
+
+.why-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: auto;
+  padding: 28px 22px 22px;
+  box-sizing: border-box;
+  text-align: center;
+  border-radius: 16px;
+  background: #fbe3ea;
+  color: #6b1328;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+}
+
+.why-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #8e142f;
+  color: #fff;
+  cursor: pointer;
+}
+
+.why-cover {
+  display: block;
+  width: 60%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  border: 6px solid #fff;
+}
+
+.why-title {
+  margin: 0;
+  font-family: "Imperial Script", cursive;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.why-artist {
+  margin: 4px 0;
+  font-family: "Calistoga", serif;
+  font-size: 0.9rem;
+}
+
+.why-reason {
+  margin: 14px 0 18px;
+  white-space: pre-line;
+  font-family: "Regiletra", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.why-play {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: #8e142f;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* La portada se vuelve botón */
+.song-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.song-open-hint {
+  position: absolute;
+  left: 6%;
+  bottom: 6%;
+  width: 1.6em;
+  height: 1.6em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #8e142f;
+  font-size: clamp(0.8rem, 2.5vw, 1.1rem);
 }

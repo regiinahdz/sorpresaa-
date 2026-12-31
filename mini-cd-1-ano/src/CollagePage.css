@@ -5,98 +5,124 @@
   align-items: center;
   justify-content: center;
   padding: 20px 14px;
+  box-sizing: border-box;
   background: #2b1820;
 }
 
 .collage-page {
+  container-type: inline-size;
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 700px;
   aspect-ratio: 1 / 1;
-  background: #f4c3d3;
-  color: #6b1328;
-  border-radius: 14px;
-  padding: 12.5% 6% 10.5%;
   overflow: hidden;
+  border-radius: 14px;
+  color: #6b1328;
+  /* lunares suaves */
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.55) 18%, transparent 20%) 0 0 / 28px 28px,
+    #f4c3d3;
   box-shadow: 0 22px 48px rgba(45, 7, 17, 0.38);
 }
 
-.collage-header {
+/* Título tipo sticker */
+.collage-title {
   position: absolute;
-  top: 2.2%;
-  left: 6%;
-  right: 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  pointer-events: none;
+  left: 50%;
+  top: 7%;
+  width: max-content;
+  max-width: 42%;
+  margin: 0;
+  padding: 1.2cqw 3cqw;
+  text-align: center;
+  font-family: "Regiletra", "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 0.95;
+  background: #6b1328;
+  border-radius: 5cqw;
+  box-shadow: 0 1cqw 2cqw rgba(45, 7, 17, 0.2);
+  transform: translateX(-50%) rotate(-5deg);
   z-index: 4;
 }
 
-.collage-title {
-  margin: 0 auto;
-  font-family: "Regiletra", "Playfair Display", Georgia, serif;
-  font-size: 1.55rem;
-  line-height: 0.95;
-  color: #6b1328;
-  transform: rotate(-3deg);
+.collage-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.collage-line {
+  fill: none;
+  stroke: #a81f45;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .collage-grid {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 19%;
+  bottom: 10.5%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  gap: 8px;
+  gap: 2.4cqw;
 }
 
+/* Fotos con borde blanco, ligeramente chuecas */
 .collage-cell {
   position: relative;
   min-width: 0;
   min-height: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 6px 14px rgba(45, 7, 17, 0.16);
+  padding: 0.9cqw;
+  box-sizing: border-box;
+  background: #fffdfb;
+  border-radius: 1.2cqw;
+  box-shadow: 0 1cqw 2cqw rgba(45, 7, 17, 0.22);
+  transform: rotate(-2deg);
 }
 
+.collage-cell:nth-child(even) { transform: rotate(2deg); }
+.collage-cell:nth-child(5) { transform: rotate(-1deg) scale(1.05); z-index: 1; }
+
 .collage-cell img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  border-radius: 0.7cqw;
+}
+
+.collage-tape {
+  position: absolute;
+  top: -1.4cqw;
+  left: 34%;
+  width: 32%;
+  height: 3cqw;
+  background: rgba(214, 92, 126, 0.55);
+  transform: rotate(-4deg);
 }
 
 .collage-placeholder {
   width: 100%;
   height: 100%;
-  border: 1.5px dashed rgba(107, 19, 40, 0.5);
-  border-radius: 4px;
   display: grid;
   place-items: center;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
+  font-size: 2.4cqw;
   font-weight: 700;
-  color: #6b1328;
 }
 
-.collage-note {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 2.2%;
-  text-align: center;
-  font-family: "Regiletra", "Playfair Display", Georgia, serif;
-  font-size: 1.05rem;
-  line-height: 1.05;
-  letter-spacing: -0.4px;
-  word-spacing: -0.8px;
-  color: #6b1328;
-  z-index: 4;
-}
-
-.collage-sticker {
+.collage-sticker,
+.collage-bandaid,
+.collage-kiss {
   position: absolute;
   z-index: 5;
   pointer-events: none;
@@ -104,38 +130,58 @@
 
 .collage-sticker.has-img {
   filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 2px #fff)
+    drop-shadow(0 0 2px #fff)
     drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
 }
 
 .collage-sticker img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
-.collage-bandaid {
-  left: 1.5%;
-  top: 1.5%;
-  width: 19%;
-  height: 15%;
-  transform: rotate(-18deg);
+.collage-bandaid { left: 0; top: 14%; width: 16%; height: 12%; transform: rotate(-35deg); }
+
+.collage-bandaid--css {
+  height: 5%;
+  border-radius: 99px;
+  background:
+    linear-gradient(90deg, transparent 33%, #f1d3b3 33% 67%, transparent 67%),
+    #dfae85;
+  box-shadow: 0 0.6cqw 1.2cqw rgba(45, 7, 17, 0.25);
 }
 
-.collage-arrow {
-  right: 11%;
-  top: 3.5%;
-  width: 14%;
-  height: 13%;
-  transform: rotate(10deg);
+.collage-arrow { right: 4%; top: 4%; width: 13%; height: 12%; transform: rotate(10deg); }
+
+.collage-corner-sticker { left: 1%; bottom: 3%; width: 17%; height: 15%; transform: rotate(-8deg); }
+
+.collage-kiss {
+  left: 4%;
+  bottom: 3%;
+  font-size: 11cqw;
+  line-height: 1;
+  color: #b3163f;
+  -webkit-text-stroke: 1cqw #fff;
+  paint-order: stroke fill;
+  transform: rotate(-14deg);
 }
 
-.collage-corner-sticker {
-  right: 2.5%;
-  bottom: 6.5%;
-  width: 19%;
-  height: 17%;
-  transform: rotate(6deg);
+.collage-note {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2%;
+  width: max-content;
+  max-width: 70%;
+  margin: 0;
+  padding: 1cqw 2.5cqw;
+  text-align: center;
+  font-family: "Regiletra", "Playfair Display", Georgia, serif;
+  font-size: 3.2cqw;
+  line-height: 1.1;
+  background: #fff8f4;
+  box-shadow: 0 0.8cqw 1.6cqw rgba(45, 7, 17, 0.18);
+  transform: translateX(-50%) rotate(1.5deg);
+  z-index: 4;
 }

@@ -35,16 +35,16 @@
 }
 
 .novios-stamp {
-  width: 100%;
+  width: 120%;
   aspect-ratio: 1 / 1;
   transform: rotate(-4deg);
 }
 
 .novios-title {
- font-family: "Calistoga", serif;
+ font-family: "Imperial Script", cursive;
   font-weight: 400;
   font-style: normal;
-  font-size: clamp(2.1rem, 7.2vw, 3.1rem);
+  font-size: 72px;
   line-height: 0.92;
   text-align: center;
   color: #fff7f8;
@@ -80,7 +80,7 @@
 }
 
 .novios-doodle--hearts {
-  top: 2%;
+  top: -4%;
   left: 2%;
   transform: rotate(-10deg);
 }
@@ -93,12 +93,12 @@
 
 .novios-copy {
   font-family: "Regiletra", "Playfair Display", Georgia, serif;
-  font-size: 0.92rem;
+  font-size: 17px;
   line-height: 1.06;
   letter-spacing: -0.45px;
   word-spacing: -0.9px;
   color: #fff5f7;
-  text-align: left;
+  text-align: center;
 }
 
 .novios-flowers {
@@ -168,11 +168,11 @@
 
 .novios-duo {
   position: absolute;
-  right: -3%;
-  bottom: -2%;
-  width: 44%;
+  right: -5%;
+  bottom: -7%;
+  width: 25%;
   aspect-ratio: 1 / 1;
-  transform: rotate(4deg);
+  transform: rotate(20deg);
   z-index: 4;
 }
 

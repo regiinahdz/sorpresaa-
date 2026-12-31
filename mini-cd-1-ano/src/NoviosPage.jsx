@@ -30,12 +30,12 @@ function formatWithNumFont(text) {
 }
 
 export default function NoviosPage({
-  stamp = "",
-  photo = "",
-  flowersSticker = "",
-  duoSticker = "",
-  title = "Novios finally",
-  text = "22 de febrero 2025, el día que tanto esperaba jajaja. Recuerdo tan bien ese día, fuimos a patinar y estaba cerrado y luego compramos una dona. Me llevaste a comer y me dijiste que si quería ser tu novia, no pude haber pedido algo mejor que ese día. Después de eso me compraste un lego de snoopy y cuando regrese a mi casa fui la niña más feliz del mundo. Te amo y gracias por esa bonita experiencia.",
+  stamp = "gatitoscorazon.png",
+  photo = "foto6.jpeg",
+  flowersSticker = "ranitas.png",
+  duoSticker = "corazonflores.png",
+  title = "Novios lindos",
+  text = "25 de diciembre del 2025. Después de tanto insistirme que fuera tu novia (obvio no, JAJAJA), por fin te dije que sí, muajaja. Me acuerdo clarito de lo nerviosa que estaba porque me ibas a presentar a tus papás y yo te veía súper nervioso, pero jamás imaginé que era porque me ibas a pedir ahí mismo. Luego me diste mis primeras flores y, te lo juro, no pude pedir algo mejor, ya me sentía parte de tu vida, y que me lo demostraras así se sintió muy muy bonito. Cuando regrese a casa ese dia fui la persona más feliz del mundo. Te amo, gracias por ese día.",
 }) {
   return (
     <div className="novios-stage">

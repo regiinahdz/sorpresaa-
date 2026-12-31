@@ -4,9 +4,9 @@ import "./PhotoPage.css";
 const BASE = import.meta.env.BASE_URL;
 
 export default function PhotoPage({
-  photo = "",
-  sticker = "",
-  audio = "",
+  photo = "foto5.jpeg",
+  sticker = "arbollorax.png",
+  audio = "teamoaudioflop.ogg",
   note = "Sonando",
   alt = "Recuerdo",
   stickerAlt = "Reproducir audio",

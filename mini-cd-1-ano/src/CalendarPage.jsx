@@ -4,15 +4,31 @@ import "./CalendarPage.css";
 const BASE = import.meta.env.BASE_URL;
 const WEEKDAYS = ["D", "L", "M", "M", "J", "V", "S"];
 
+function formatNums(text) {
+  return String(text)
+    .split(/(\d+|[()])/g)
+    .map((part, i) => {
+      if (!part) return null;
+      if (/^\d+$|^[()]$/.test(part)) {
+        return (
+          <span key={i} className="regiletra-num">
+            {part}
+          </span>
+        );
+      }
+      return <span key={i}>{part}</span>;
+    });
+}
+
 export default function CalendarPage({
-  monthTitle = "February",
-  daysInMonth = 28,
-  startWeekday = 6,
-  highlightDay = 22,
-  highlightNote = "Nuestro primer año · 25 de diciembre",
-  sticker = "gatitoscorazon.png",
-  stamp = "estampillaamor.png",
-  note = "",
+  monthTitle = "Diciembre",
+  daysInMonth = 31,
+  startWeekday = 1,
+  highlightDay = 25,
+  highlightNote = "25 de Diciembre del 2025. Noviecitos lindos al fin",
+  sticker = "nobiosgato.png",
+  stamp = "creepers.png",
+  note = "te amo corazón, gracias por este bonito año juntos",
 }) {
   const [openNote, setOpenNote] = useState(false);
 
@@ -91,7 +107,7 @@ export default function CalendarPage({
 
           {openNote && (
             <div className="cal-popover" role="dialog" aria-label="Nota del día">
-              <p className="cal-popover-text">{highlightNote}</p>
+              <p className="cal-popover-text">{formatNums(highlightNote)}</p>
               <button
                 type="button"
                 className="cal-popover-close"

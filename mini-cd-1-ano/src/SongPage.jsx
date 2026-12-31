@@ -3,6 +3,23 @@ import "./SongPage.css";
 
 const BASE = import.meta.env.BASE_URL;
 
+/* ✏️ PERSONALIZA AQUÍ
+   Archivos: guárdalos en public/ y escribe solo el nombre, ej. "foto.jpg" */
+const CONTENIDO = {
+  titleTop: "Nuestra",
+  titleSub: "canción",
+  songTitle: "Something About Us",
+  artist: "Daft Punk",
+  audio: "something-about-us.mp3",
+  cover: "daftpunk.jpg",
+  stickerTopLeft: "amoramor.png",
+  stickerBottomLeft: "meproyecte.png",
+  polaroidPhoto: "granedit.jpeg",
+  posterPhoto: "foto16.jpeg",
+  autoPlay: true,
+  loop: true,
+};
+
 /* Si la imagen no existe, muestra un recuadro en vez del icono roto */
 function Pic({ src, label, className = "" }) {
   const [failed, setFailed] = useState("");
@@ -55,20 +72,11 @@ function Doodles() {
   );
 }
 
-export default function SongPage({
-  titleTop = "Nuestra",
-  titleSub = "canción",
-  songTitle = "Something About Us",
-  artist = "Daft Punk",
-  audio = "something-about-us.mp3",
-  cover = "",
-  stickerTopLeft = "",
-  stickerBottomLeft = "",
-  polaroidPhoto = "",
-  posterPhoto = "",
-  autoPlay = true,
-  loop = true,
-}) {
+export default function SongPage(props) {
+  const {
+    titleTop, titleSub, songTitle, artist, audio, cover, stickerTopLeft, stickerBottomLeft, polaroidPhoto, posterPhoto, autoPlay, loop,
+  } = { ...CONTENIDO, ...props };
+
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);

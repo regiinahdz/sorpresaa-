@@ -11,11 +11,10 @@ function Slot({ src, label, style }) {
 }
 
 export default function LovePage({
-  cherryStamp = "",
-  ribbonFrame = "",
-  cassetteStamp = "",
-  meaning = "Escribe aquí el significado de Love para ustedes.",
-}) {
+  cherryStamp = "gatitoscorazon.png",
+  ribbonFrame = "puppycorazon.png",
+  cassetteStamp = "estampillaamor.png",
+  meaning = ["1. Persona que hace que todo sea mas bonito.", "2. Tu en mi vida, mua ♡.",],}) {
   return (
     <div className="love-stage">
       <section className="love-page">
@@ -35,7 +34,13 @@ export default function LovePage({
           <h1 className="love-title">Amor</h1>
           <div className="love-ipa">[Mi amor] Sustantivo</div>
           <hr className="love-rule" />
-          <p className="love-meaning">{meaning}</p>
+          <div className="love-meaning">
+  {meaning.map((line, i) => (
+    <p key={i} className="love-meaning-line">
+      {line}
+    </p>
+  ))}
+</div>
         </div>
 
         <Slot

@@ -1,0 +1,264 @@
+.letter-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  background-color: #f7f6f5;
+  background-image:
+    linear-gradient(#dddada 1px, transparent 1px),
+    linear-gradient(90deg, #dddada 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.letter-page {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 1 / 1;
+  background: #8a112c;
+  color: #fff6f8;
+  padding: 5.5% 5.8%;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4.5cqw;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(45, 7, 17, 0.35);
+  box-sizing: border-box;
+}
+
+.letter-page *,
+.letter-page *::before,
+.letter-page *::after {
+  box-sizing: border-box;
+}
+
+.letter-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.letter-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.letter-col--left {
+  gap: 1.1cqw;
+  overflow: hidden;
+}
+
+.letter-col--right {
+  gap: 1.1cqw;
+  overflow: hidden;
+}
+
+/* Nombre con la cursiva actual (Imperial Script) */
+.letter-header {
+  position: relative;
+  padding-top: 0;
+  text-align: center;
+}
+
+.letter-recipient {
+  margin: 0;
+  font-family: "Imperial Script", cursive;
+  font-weight: 400;
+  font-size: 13cqw;
+  line-height: 0.85;
+  color: #fff8fa;
+  -webkit-text-stroke: 0.16cqw currentColor;
+  text-shadow: 0 0.5cqw 1.4cqw rgba(36, 4, 12, 0.32);
+}
+
+.letter-flourish {
+  display: block;
+  width: 84%;
+  margin: -2.4cqw auto 0;
+  overflow: visible;
+}
+
+/* Sobre central izquierdo (un poco más compacto para dar espacio al texto) */
+.letter-envelope-wrap {
+  position: relative;
+  width: 56%;
+  margin: -0.4cqw auto 0.2cqw;
+  display: grid;
+  place-items: center;
+}
+
+.letter-envelope-svg,
+.letter-envelope-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1cqw 1.8cqw rgba(32, 4, 10, 0.34));
+}
+
+.letter-spark {
+  position: absolute;
+  color: #ffd8e3;
+  pointer-events: none;
+}
+
+.letter-spark--1 { left: -16%; bottom: 14%; font-size: 3cqw; }
+.letter-spark--2 { left: -6%; bottom: 2%; font-size: 2.3cqw; }
+.letter-spark--3 { right: -14%; bottom: 12%; font-size: 3.2cqw; }
+.letter-spark--4 { right: -22%; bottom: 4%; font-size: 2.1cqw; }
+
+/* Foto derecha superior más compacta para liberar espacio */
+.letter-photo-card {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1 / 0.96;
+  margin: 0.2cqw auto 0.4cqw;
+  padding: 1.6cqw;
+  background: #fbf7f5;
+  box-shadow: 0 1.2cqw 2.4cqw rgba(32, 4, 10, 0.34);
+}
+
+.letter-photo-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(138, 17, 44, 0.14);
+}
+
+.letter-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.letter-corner {
+  position: absolute;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  background: #d7b19d;
+  z-index: 3;
+  box-shadow: 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.22);
+}
+
+.letter-corner--tl {
+  top: -0.6cqw;
+  left: -0.6cqw;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.letter-corner--tr {
+  top: -0.6cqw;
+  right: -0.6cqw;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.letter-corner--bl {
+  bottom: -0.6cqw;
+  left: -0.6cqw;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.letter-corner--br {
+  bottom: -0.6cqw;
+  right: -0.6cqw;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Texto de la carta en Regiletra mucho más grande */
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25cqw;
+  overflow: hidden;
+}
+
+.letter-paragraph {
+  margin: 0;
+  font-family: "Regiletra", sans-serif;
+  font-weight: 400;
+  font-size: 3.15cqw;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #fff5f7;
+  text-align: left;
+}
+
+.letter-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(107, 19, 40, 0.45);
+  font-family: "Regiletra", sans-serif;
+  font-size: 3.2cqw;
+  color: #6b1328;
+}
+
+/* En celular: 1 sola columna y letra grande real (px) para que no tenga que hacer zoom */
+@media (max-width: 640px) {
+  .letter-page {
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    padding: 36px 26px;
+    gap: 22px;
+    overflow: visible;
+  }
+
+  .letter-recipient {
+    font-size: 62px;
+  }
+
+  .letter-flourish {
+    width: 78%;
+    margin: -10px auto 0;
+  }
+
+  .letter-envelope-wrap {
+    width: 150px;
+    margin: 4px auto;
+  }
+
+.letter-photo-card {
+  position: relative;
+  width: 96%;
+  aspect-ratio: 1 / 1.06;
+  margin: 0 auto 0.6cqw;
+  padding: 2.2cqw;
+  background: #fbf7f5;
+  box-shadow: 0 1.2cqw 2.4cqw rgba(32, 4, 10, 0.34);
+  flex-shrink: 0;
+}
+
+.letter-corner {
+  position: absolute;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  background: #d7b19d;
+  z-index: 3;
+  box-shadow: 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.22);
+}
+
+  .letter-body {
+    gap: 12px;
+  }
+
+  .letter-paragraph {
+    font-size: 18px;
+    line-height: 1.28;
+  }
+
+  .letter-frame-svg {
+    display: none;
+  }
+}
